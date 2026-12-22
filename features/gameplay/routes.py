@@ -1,7 +1,7 @@
 """Blueprint Chơi game & API điều khiển ván chơi (Thanh Hải phụ trách).
 
 Hiện tại chỉ có trang khung và route health (mock).
-Các hàm core & hợp đồng lưu điểm/cài đặt đã được import sẵn bên dưới — xem docs/DEV_GUIDE.md.
+Chỉ import từ core/* và services/* — tuyệt đối không import chéo sang features/*.
 """
 
 import json
@@ -10,10 +10,11 @@ from flask import Blueprint, jsonify, render_template, request
 
 from core.constants import Difficulty, Direction, GameMode, GameStatus
 from core.db import query_one
+from core.models import GameMap
 from core.session_manager import session_manager
 from core.user_service import get_or_create_user
-from features.leaderboard.score_service import save_score
-from features.settings.settings_service import get_current_settings
+from services.score_service import save_score
+from services.settings_service import get_current_settings
 
 gameplay_bp = Blueprint("gameplay", __name__)
 

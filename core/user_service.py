@@ -8,6 +8,7 @@ from typing import Any
 
 from core.constants import sanitize_player_name
 from core.db import execute, query_one
+from core.models import User
 
 
 def get_or_create_user(raw_username: str | None) -> dict[str, Any]:
@@ -21,7 +22,7 @@ def get_or_create_user(raw_username: str | None) -> dict[str, Any]:
         (username,),
     )
     if existing is not None:
-        return {"id": int(existing["id"]), "username": str(existing["username"])}
+        return User.from_row(existing).to_dict()
 
     execute("INSERT IGNORE INTO users (username) VALUES (%s)", (username,))
     created = query_one(
@@ -30,7 +31,7 @@ def get_or_create_user(raw_username: str | None) -> dict[str, Any]:
     )
     if created is None:
         raise RuntimeError(f"Không thể tạo hoặc truy vấn người chơi '{username}'.")
-    return {"id": int(created["id"]), "username": str(created["username"])}
+    return User.from_row(created).to_dict()
 
 
 def get_user_by_id(user_id: int) -> dict[str, Any] | None:
@@ -39,4 +40,6 @@ def get_user_by_id(user_id: int) -> dict[str, Any] | None:
         "SELECT id, username, created_at FROM users WHERE id = %s",
         (int(user_id),),
     )
-    return row
+    if row is None:
+        return None
+    return User.from_row(row).to_dict(include_created_at=True)
