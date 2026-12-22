@@ -1,13 +1,173 @@
 {% extends "base.html" %}
-{% block title %}Trang chủ — Snake Pyfive{% endblock %}
+
+{% block title %}Trang chủ | Snake Pyfive{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
 
 {% block content %}
-<section class="card">
-  <h1>Màn hình 1 — Trang chủ (Home Lobby)</h1>
-  <p class="muted">
-    Khung khởi tạo sẵn (kế thừa từ <code>base.html</code>).
-    Hồng Hạnh triển khai form nhập tên, chọn chế độ, độ khó, bản đồ và khung Top 5 tại đây.
-  </p>
-  <a class="btn btn-primary" href="/play">Đi tới màn hình chơi</a>
+<section class="lobby-page">
+    <div class="lobby-container">
+        <header class="lobby-heading">
+            <div>
+                <p class="eyebrow">PYFIVE ARCADE</p>
+                <h1>Snake <span>Pyfive</span></h1>
+                <p class="lobby-subtitle">Một chút tập trung, một chút khéo léo — bạn đi được bao xa?</p>
+            </div>
+            <div class="heading-mark" aria-hidden="true">🐍</div>
+        </header>
+
+        <div class="lobby-layout">
+            <section class="setup-card" aria-labelledby="setupTitle">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SẴN SÀNG CHƯA?</p>
+                        <h2 id="setupTitle">Thiết lập ván chơi mới</h2>
+                    </div>
+                    <span class="section-step">01 / 01</span>
+                </div>
+
+                <form id="lobbyForm" action="/play" method="get" novalidate>
+                    <div class="form-group">
+                        <label for="playerName">Tên người chơi</label>
+                        <input
+                            id="playerName"
+                            name="player_name"
+                            type="text"
+                            value="Player1"
+                            placeholder="Nhập tên của bạn"
+                            maxlength="20"
+                            autocomplete="nickname"
+                            aria-describedby="nameMessage nameCount"
+                            required
+                        >
+                        <div class="field-meta">
+                            <span id="nameMessage">Tên sẽ được hiển thị trên bảng xếp hạng.</span>
+                            <span id="nameCount">7/20</span>
+                        </div>
+                    </div>
+
+                    <fieldset class="form-group">
+                        <legend>Chế độ chơi</legend>
+                        <div class="choice-grid mode-grid">
+                            <label class="choice-card">
+                                <input type="radio" name="mode" value="CLASSIC" checked>
+                                <span class="choice-content">
+                                    <span class="choice-icon" aria-hidden="true">🧱</span>
+                                    <strong>Cổ điển</strong>
+                                    <small>Chạm tường là thua</small>
+                                </span>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="mode" value="WRAP">
+                                <span class="choice-content">
+                                    <span class="choice-icon" aria-hidden="true">🔄</span>
+                                    <strong>Xuyên tường</strong>
+                                    <small>Đi xuyên mép sân</small>
+                                </span>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="mode" value="OBSTACLE">
+                                <span class="choice-content">
+                                    <span class="choice-icon" aria-hidden="true">🪨</span>
+                                    <strong>Có vật cản</strong>
+                                    <small>Tránh các khối đá</small>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group map-group" id="mapGroup" hidden>
+                        <label for="mapSelect">Chọn bản đồ vật cản</label>
+                        <div class="map-select-row">
+                            <select id="mapSelect" name="map_id" disabled>
+                                <option value="">Chọn bản đồ</option>
+                            </select>
+                            <button class="icon-button" id="retryMaps" type="button" aria-label="Tải lại danh sách bản đồ" title="Tải lại bản đồ">↻</button>
+                        </div>
+                        <p class="form-hint" id="mapMessage" role="status" aria-live="polite">Chỉ cần chọn bản đồ khi chơi chế độ Có vật cản.</p>
+                    </div>
+
+                    <fieldset class="form-group difficulty-group">
+                        <legend>Độ khó <span class="legend-note">(tốc độ rắn)</span></legend>
+                        <div class="choice-grid difficulty-grid">
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="EASY">
+                                <span><strong>Dễ</strong><small>160 ms / ô</small></span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="MEDIUM" checked>
+                                <span><strong>Trung bình</strong><small>115 ms / ô</small></span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="HARD">
+                                <span><strong>Khó</strong><small>80 ms / ô</small></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <p class="form-error" id="formError" role="alert" aria-live="assertive"></p>
+                    <button class="start-button" id="startButton" type="submit">
+                        <span id="startButtonText">BẮT ĐẦU CHƠI</span>
+                        <span class="start-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <p class="start-note">Tên người chơi sẽ được ghi nhận trước khi bắt đầu ván.</p>
+                </form>
+            </section>
+
+            <aside class="info-column">
+                <section class="side-card score-card" aria-labelledby="scoreTitle">
+                    <div class="side-card-heading">
+                        <div>
+                            <p class="eyebrow">THÀNH TÍCH</p>
+                            <h2 id="scoreTitle">Top 5 điểm cao</h2>
+                        </div>
+                        <span class="trophy" aria-hidden="true">🏆</span>
+                    </div>
+                    <p class="score-caption" id="scoreCaption">Chế độ Cổ điển</p>
+                    <p class="score-status" id="scoreStatus" role="status" aria-live="polite">Đang tải bảng điểm...</p>
+                    <ol class="score-list" id="topScores"></ol>
+                    <a class="text-link" href="/leaderboard">Xem toàn bộ bảng xếp hạng <span aria-hidden="true">↗</span></a>
+                </section>
+
+                <section class="side-card shortcuts-card" aria-labelledby="shortcutTitle">
+                    <div class="side-card-heading">
+                        <div>
+                            <p class="eyebrow">ĐIỀU KHIỂN</p>
+                            <h2 id="shortcutTitle">Phím tắt nhanh</h2>
+                        </div>
+                        <span class="keyboard-icon" aria-hidden="true">⌨</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Di chuyển</span>
+                        <span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><i>hoặc</i><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Tạm dừng / tiếp tục</span>
+                        <kbd class="wide-key">SPACE</kbd>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Chơi lại nhanh</span>
+                        <kbd>R</kbd>
+                    </div>
+                </section>
+
+                <div class="lobby-tip">
+                    <span aria-hidden="true">💡</span>
+                    <p><strong>Mẹo nhỏ:</strong> Hãy quan sát đường đi trước khi đổi hướng để tránh tự cắn vào thân.</p>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="lobby-footer">
+            <span>PYFIVE · SNAKE GAME</span>
+            <span>Chúc bạn có một lượt chơi thật tốt!</span>
+        </footer>
+    </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}" defer></script>
 {% endblock %}
