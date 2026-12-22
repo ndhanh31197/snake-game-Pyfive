@@ -1,11 +1,13 @@
 """Xử lý lưu và truy vấn bảng xếp hạng từ bảng highscores (Đức Hạnh phụ trách).
 
-Các hàm thao tác MySQL đã được import sẵn bên dưới — xem mẫu SQL trong docs/DEV_GUIDE.md.
+Đặt tại tầng services/ dùng chung để tránh các feature gọi chéo nhau.
+Các hàm MySQL và entity HighScore đã được import sẵn bên dưới.
 """
 
 from typing import Any
 
 from core.db import execute, query_all, query_one
+from core.models import HighScore
 
 
 def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
@@ -15,7 +17,7 @@ def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
         user_id, player_name, score, snake_length, duration_sec, mode, difficulty
 
     TODO (Đức Hạnh):
-        1. Dùng execute() để INSERT vào bảng highscores (lưu kèm user_id).
+        1. Tạo HighScore.from_row(session_summary) rồi dùng execute() INSERT vào bảng highscores.
         2. Dùng query_one() để tính thứ hạng (rank) và kiểm tra is_new_record.
         3. Trả về {"id": ..., "rank": ..., "is_new_record": ...}.
     """
