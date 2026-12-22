@@ -39,18 +39,32 @@
   <script src="{{ url_for('static', filename='js/api.js') }}"></script>
   <script>
     // Áp dụng nhanh theme đã lưu trong trình duyệt để tránh chớp sáng/tối,
-    // sau đó đồng bộ lại với MySQL qua GET /api/settings.
+    // sau đó đồng bộ lại với MySQL qua GET /api/settings?user_id=...
     (function initSharedTheme() {
-      const cachedTheme = localStorage.getItem("pyfive_theme");
+      let cachedTheme = null;
+      let userId = "1";
+      try {
+        cachedTheme = localStorage.getItem("pyfive_theme");
+        const storedUserId = localStorage.getItem("pyfive_user_id");
+        if (storedUserId && /^\d+$/.test(storedUserId)) {
+          userId = storedUserId;
+        }
+      } catch (_err) {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
       if (cachedTheme === "dark" || cachedTheme === "light") {
         document.documentElement.setAttribute("data-theme", cachedTheme);
       }
       if (window.PyfiveApi) {
-        window.PyfiveApi.get("/api/settings")
+        window.PyfiveApi.get("/api/settings?user_id=" + encodeURIComponent(userId))
           .then((data) => {
             if (data && (data.theme === "dark" || data.theme === "light")) {
               document.documentElement.setAttribute("data-theme", data.theme);
-              localStorage.setItem("pyfive_theme", data.theme);
+              try {
+                localStorage.setItem("pyfive_theme", data.theme);
+              } catch (_err) {
+                // Bỏ qua nếu trình duyệt chặn localStorage
+              }
             }
           })
           .catch(() => {
