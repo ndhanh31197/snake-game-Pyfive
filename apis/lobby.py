@@ -1,28 +1,20 @@
-"""Blueprint Trang chủ / Sảnh chờ (Home Lobby) — Hồng Hạnh.
+"""REST API Trang chủ / Sảnh chờ (Home Lobby) — Hồng Hạnh.
 
-Phạm vi đúng theo docs/DEV_GUIDE.md:
-- GET  /            : hiển thị trang chủ.
-- POST /api/users   : tìm hoặc tạo người chơi qua Core user_service.
-- GET  /api/maps    : lấy danh sách bản đồ từ MySQL qua Core db.
-
-Các API điểm số, cài đặt và gameplay thuộc các thành viên khác.
+Gắn dưới tiền tố /api:
+- POST /api/users : tìm hoặc tạo người chơi qua services.user_service.
+- GET  /api/maps  : lấy danh sách bản đồ từ MySQL qua core.db và core.models.GameMap.
 """
 
-from flask import Blueprint, current_app, jsonify, render_template, request
+from flask import Blueprint, current_app, jsonify, request
 
 from core.db import query_all
-from core.user_service import get_or_create_user
+from core.models import GameMap, User
+from services.user_service import get_or_create_user
 
-lobby_bp = Blueprint("lobby", __name__)
-
-
-@lobby_bp.get("/")
-def home_page():
-    """Hiển thị Màn hình 1 — Trang chủ / Sảnh chọn chế độ."""
-    return render_template("home.html")
+lobby_api_bp = Blueprint("lobby_api", __name__)
 
 
-@lobby_bp.post("/api/users")
+@lobby_api_bp.post("/users")
 def create_or_get_user():
     """Tìm hoặc tạo người chơi theo username.
 
@@ -38,14 +30,14 @@ def create_or_get_user():
         return jsonify({"error": "Thiếu tên người chơi."}), 400
 
     try:
-        user = get_or_create_user(str(username))
-        return jsonify({"id": int(user["id"]), "username": str(user["username"])}), 200
+        user = User.from_row(get_or_create_user(str(username)))
+        return jsonify(user.to_dict()), 200
     except Exception:
         current_app.logger.exception("Unable to find or create Snake Pyfive user")
         return jsonify({"error": "Không thể lưu thông tin người chơi. Vui lòng thử lại."}), 500
 
 
-@lobby_bp.get("/api/maps")
+@lobby_api_bp.get("/maps")
 def get_maps():
     """Trả metadata bản đồ vật cản; không gửi obstacles_json về trình duyệt."""
     try:
@@ -53,11 +45,7 @@ def get_maps():
             "SELECT id, name, grid_size FROM maps ORDER BY id ASC"
         )
         maps = [
-            {
-                "id": str(row["id"]),
-                "name": str(row["name"]),
-                "grid_size": int(row["grid_size"]),
-            }
+            GameMap.from_row(row).to_dict(include_obstacles=False)
             for row in rows
         ]
         return jsonify({"maps": maps}), 200
