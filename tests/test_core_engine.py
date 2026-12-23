@@ -22,7 +22,7 @@ from core.constants import (
 )
 from core.game_engine import GameEngine
 from core.session_manager import SessionManager
-from core.user_service import get_or_create_user
+from services.user_service import get_or_create_user
 
 
 class TestCoreEngine(unittest.TestCase):
@@ -217,8 +217,8 @@ class TestCoreEngine(unittest.TestCase):
         self.assertEqual(summary["user_id"], 7)
         self.assertEqual(summary["player_name"], "Đình Đức")
 
-    @patch("core.user_service.execute")
-    @patch("core.user_service.query_one")
+    @patch("services.user_service.execute")
+    @patch("services.user_service.query_one")
     def test_get_or_create_user_existing_and_new(self, mock_query_one, mock_execute) -> None:
         # Trường hợp 1: Đã có sẵn trong bảng users
         mock_query_one.return_value = {"id": 3, "username": "Hồng Hạnh"}
