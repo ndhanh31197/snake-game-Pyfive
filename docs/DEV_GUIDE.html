@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hướng Dẫn Code Feature — Snake Pyfive</title>
+  <title>Hướng Dẫn Code Feature — Snake Pyfive (v1.3)</title>
   <style>
     :root {
       --bg-page: #f5f7fa;
@@ -54,7 +54,6 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -94,11 +93,7 @@
       border-radius: 999px;
     }
 
-    .nav-steps {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-steps { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .nav-steps a {
       text-decoration: none;
@@ -109,10 +104,7 @@
       border-radius: 6px;
     }
 
-    .nav-steps a:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
+    .nav-steps a:hover { background: var(--bg-subtle); color: var(--text); }
 
     .theme-btn {
       cursor: pointer;
@@ -127,14 +119,8 @@
 
     .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px 20px 48px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 20px 48px; }
 
-    /* Compact Hero */
     .hero {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -145,18 +131,9 @@
       box-shadow: var(--shadow);
     }
 
-    .hero h1 {
-      margin: 0 0 6px 0;
-      font-size: 21px;
-    }
+    .hero h1 { margin: 0 0 6px 0; font-size: 21px; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
 
-    .hero p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    /* Stage Card */
     .stage {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -185,30 +162,11 @@
       white-space: nowrap;
     }
 
-    .stage-head h2 {
-      margin: 0;
-      font-size: 16.5px;
-    }
+    .stage-head h2 { margin: 0; font-size: 16.5px; }
+    .lead { margin: 0 0 10px 0; color: var(--text-muted); font-size: 13.2px; }
+    h3 { margin: 12px 0 6px 0; font-size: 14px; color: var(--accent); }
 
-    .lead {
-      margin: 0 0 10px 0;
-      color: var(--text-muted);
-      font-size: 13.2px;
-    }
-
-    h3 {
-      margin: 12px 0 6px 0;
-      font-size: 14px;
-      color: var(--accent);
-    }
-
-    /* Interactive Tabs */
-    .tab-bar {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin: 8px 0 12px;
-    }
+    .tab-bar { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0 12px; }
 
     .tab-btn {
       cursor: pointer;
@@ -223,14 +181,8 @@
     }
 
     .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Flow Diagram */
     .flow-box {
       border: 1px solid var(--border);
       border-radius: 7px;
@@ -238,23 +190,10 @@
       padding: 10px 12px;
     }
 
-    @keyframes dashMove {
-      to { stroke-dashoffset: -24; }
-    }
-
-    .anim-line {
-      stroke-dasharray: 6 6;
-      animation: dashMove 0.85s linear infinite;
-    }
-
-    @keyframes softPulse {
-      0%, 100% { stroke-opacity: 1; }
-      50% { stroke-opacity: 0.45; }
-    }
-
-    .anim-pulse {
-      animation: softPulse 1.5s ease-in-out infinite;
-    }
+    @keyframes dashMove { to { stroke-dashoffset: -24; } }
+    .anim-line { stroke-dasharray: 6 6; animation: dashMove 0.85s linear infinite; }
+    @keyframes softPulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.45; } }
+    .anim-pulse { animation: softPulse 1.5s ease-in-out infinite; }
 
     .member-brief {
       margin-top: 10px;
@@ -276,28 +215,10 @@
       margin-bottom: 3px;
     }
 
-    /* Grids */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: start;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    /* Mini DB Cards */
-    .db-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 8px 0 10px;
-    }
-
+    .db-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
     .db-card {
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -305,7 +226,6 @@
       background: var(--bg-surface);
       font-size: 12px;
     }
-
     .db-head {
       background: var(--amber-soft);
       color: var(--amber);
@@ -313,33 +233,16 @@
       padding: 4px 8px;
       border-bottom: 1px solid var(--border);
     }
+    .db-body { padding: 6px 8px; color: var(--text-muted); line-height: 1.45; }
 
-    .db-body {
-      padding: 6px 8px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Tables */
-    table.compact {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.6px;
-      margin: 6px 0 10px;
-    }
-
-    table.compact th,
-    table.compact td {
+    table.compact { width: 100%; border-collapse: collapse; font-size: 12.6px; margin: 6px 0 10px; }
+    table.compact th, table.compact td {
       border: 1px solid var(--border);
       padding: 5.5px 8px;
       text-align: left;
       vertical-align: top;
     }
-
-    table.compact th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-    }
+    table.compact th { background: var(--bg-subtle); font-weight: 700; }
 
     code {
       font-family: "Consolas", "Courier New", monospace;
@@ -350,11 +253,7 @@
       color: var(--text);
     }
 
-    /* Code blocks */
-    .code-wrap {
-      position: relative;
-      margin: 6px 0 10px;
-    }
+    .code-wrap { position: relative; margin: 6px 0 10px; }
 
     pre.code {
       margin: 0;
@@ -385,7 +284,6 @@
 
     .copy-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
-    /* Compact Live Tick Demo */
     .sim-box {
       display: grid;
       grid-template-columns: 205px 1fr;
@@ -399,21 +297,8 @@
     }
 
     .sim-left { text-align: center; }
-
-    #simCanvas {
-      display: block;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1.5px solid var(--text);
-      border-radius: 4px;
-    }
-
-    .sim-btns {
-      margin-top: 7px;
-      display: flex;
-      gap: 5px;
-      justify-content: center;
-    }
+    #simCanvas { display: block; margin: 0 auto; background: #ffffff; border: 1.5px solid var(--text); border-radius: 4px; }
+    .sim-btns { margin-top: 7px; display: flex; gap: 5px; justify-content: center; }
 
     .btn-xs {
       cursor: pointer;
@@ -425,12 +310,7 @@
       font-size: 11.5px;
       font-weight: 600;
     }
-
-    .btn-xs.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .btn-xs.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     .sim-meta {
       display: flex;
@@ -441,7 +321,6 @@
       font-weight: 700;
     }
 
-    /* Info Box */
     .tip {
       background: var(--amber-soft);
       border: 1px solid var(--amber);
@@ -459,22 +338,15 @@
       background: var(--bg-subtle);
       font-size: 12.5px;
     }
-
-    .fe-card h4 {
-      margin: 0 0 6px 0;
-      font-size: 13.5px;
-      color: var(--accent);
-    }
+    .fe-card h4 { margin: 0 0 6px 0; font-size: 13.5px; color: var(--accent); }
 
     .print-only { display: none; }
 
     @media (max-width: 820px) {
-      .member-brief, .two-col, .three-col, .db-strip, .sim-box {
-        grid-template-columns: 1fr;
-      }
+      .member-brief, .two-col, .three-col, .db-strip, .sim-box { grid-template-columns: 1fr; }
     }
 
-    /* ==================== PRINT / PDF (EXACT 4 PAGES) ==================== */
+    /* ==================== PRINT / PDF (EXACT 3 PAGES) ==================== */
     @page {
       size: A4;
       margin: 12mm 12mm 12mm 12mm;
@@ -485,7 +357,7 @@
         color: #6b7280;
       }
       @top-right {
-        content: "Phiên bản 1.2";
+        content: "Phiên bản 1.3";
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: 7.4pt;
         color: #6b7280;
@@ -513,13 +385,9 @@
         line-height: 1.32;
       }
 
-      .topbar, .no-print, .copy-btn, .tab-bar, .sim-btns {
-        display: none !important;
-      }
-
+      .topbar, .no-print, .copy-btn, .tab-bar, .sim-btns { display: none !important; }
       .print-only { display: block !important; }
       .print-only.two-col { display: grid !important; }
-
       .container { max-width: 100%; padding: 0; }
 
       .hero, .stage {
@@ -536,7 +404,6 @@
       .stage-head h2 { font-size: 11pt; }
       .stage-badge { font-size: 7.6pt; padding: 1.5px 6px; }
       h3 { font-size: 8.8pt; margin: 5px 0 3px; page-break-after: avoid; }
-
       .page-break-print { page-break-before: always; }
 
       .flow-box, .sim-box, .db-card, .fe-card, .code-wrap, table.compact tr {
@@ -545,7 +412,6 @@
       }
 
       .anim-line, .anim-pulse { animation: none !important; }
-
       table.compact { font-size: 7.3pt; margin: 3px 0 5px; }
       table.compact th, table.compact td { padding: 2.6px 5px; }
 
@@ -553,8 +419,8 @@
         background: #f8fafc !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
-        font-size: 6.6pt !important;
-        line-height: 1.26 !important;
+        font-size: 6.55pt !important;
+        line-height: 1.25 !important;
         padding: 4.5px 7px !important;
         white-space: pre-wrap;
       }
@@ -569,7 +435,7 @@
       .fe-card { padding: 6px 8px; font-size: 7.4pt; }
       .sim-box { grid-template-columns: 115px 1fr !important; gap: 8px !important; padding: 5px 8px !important; margin-top: 5px !important; }
       .sim-meta { font-size: 7.4pt; margin-bottom: 3px; }
-      #simCanvas { width: 102px !important; height: 102px !important; }
+      #simCanvas { width: 100px !important; height: 100px !important; }
       .tip { font-size: 7.4pt; padding: 4px 7px; margin: 4px 0 6px; }
     }
   </style>
@@ -580,7 +446,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span>SNAKE PYFIVE</span>
-        <span class="pill-tag">Hướng dẫn code Feature</span>
+        <span class="pill-tag">Hướng dẫn code v1.3</span>
       </div>
       <nav class="nav-steps">
         <a href="#s1">1. Hiểu luồng</a>
@@ -594,12 +460,10 @@
 
   <main class="container">
 
-    <!-- INTRO -->
     <section class="hero">
-      <h1>Hành trình 4 bước để hoàn thiện 1 Feature (Snake Pyfive)</h1>
+      <h1>Hành trình 4 bước để hoàn thiện 1 Feature (Snake Pyfive v1.3)</h1>
       <p>
-        Phần khung <code>features/*</code> hiện chỉ trả <strong>dữ liệu giả (mock)</strong> và đã <strong>import sẵn</strong> mọi hàm <code>core/</code> bạn cần.
-        Bạn không cần đọc code bên trong <code>core/</code> — chỉ cần đi lần lượt <strong>4 chặng bên dưới</strong> là code xong từ đầu đến cuối.
+        Dự án tách sạch thành <strong>4 tầng</strong>: <code>pages/</code> (HTML + CSS + JS + route trang), <code>apis/</code> (REST JSON dưới <code>/api</code>), <code>services/</code> (nghiệp vụ dùng chung) và <code>core/</code> (DB, Entity <code>@dataclass</code>, Game Engine). Mọi hàm cần dùng đã <strong>import sẵn</strong> — chỉ cần đi lần lượt <strong>4 chặng bên dưới</strong>.
       </p>
     </section>
 
@@ -607,12 +471,12 @@
     <section class="stage" id="s1">
       <div class="stage-head">
         <span class="stage-badge">CHẶNG 1</span>
-        <h2>Hiểu luồng chạy &amp; xác định đúng file của bạn</h2>
+        <h2>Hiểu luồng chạy 4 tầng &amp; xác định đúng file của bạn</h2>
       </div>
       <p class="lead no-print">Chọn tên bạn bên dưới để xem đường đi dữ liệu thực tế và đúng các file bạn cần đụng vào:</p>
 
       <div class="tab-bar" id="memberTabs">
-        <button class="tab-btn active" data-m="lobby" type="button">Hồng Hạnh — Lobby</button>
+        <button class="tab-btn active" data-m="lobby" type="button">Hồng Hạnh — Lobby (đã xong)</button>
         <button class="tab-btn" data-m="gameplay" type="button">Thanh Hải — Gameplay</button>
         <button class="tab-btn" data-m="leaderboard" type="button">Đức Hạnh — Leaderboard</button>
         <button class="tab-btn" data-m="settings" type="button">Trần Hòa — Settings</button>
@@ -626,45 +490,45 @@
             <marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b45309"/></marker>
           </defs>
 
-          <!-- 1. FE -->
-          <rect x="8" y="16" width="182" height="122" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" class="anim-pulse"/>
-          <rect x="8" y="16" width="182" height="24" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
-          <text x="99" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">1. GIAO DIỆN (FE)</text>
-          <text id="fFe" x="99" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">home.html + home.js</text>
-          <text id="fFe2" x="99" y="84" text-anchor="middle" font-size="9.5" fill="#4b5563">PyfiveApi.post("/api/users")</text>
-          <text id="fFe3" x="99" y="100" text-anchor="middle" font-size="9.5" fill="#4b5563">PyfiveApi.get("/api/maps")</text>
-          <text x="99" y="124" text-anchor="middle" font-size="8.8" fill="#64748b">Kế thừa base.html</text>
+          <!-- 1. pages/ -->
+          <rect x="8" y="16" width="186" height="122" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" class="anim-pulse"/>
+          <rect x="8" y="16" width="186" height="24" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+          <text x="101" y="32" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8">1. TẦNG GIAO DIỆN (pages/)</text>
+          <text id="fFe" x="101" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#111827">pages/lobby/*</text>
+          <text id="fFe2" x="101" y="84" text-anchor="middle" font-size="9.4" fill="#4b5563">home.html, home.css, home.js</text>
+          <text id="fFe3" x="101" y="100" text-anchor="middle" font-size="9.4" fill="#4b5563">Gọi PyfiveApi("/api/...")</text>
+          <text x="101" y="124" text-anchor="middle" font-size="8.7" fill="#64748b">Kế thừa pages/base.html</text>
 
-          <path d="M192 58 L244 58" stroke="#1d4ed8" stroke-width="2.2" class="anim-line" marker-end="url(#aB)"/>
-          <text id="fReq" x="218" y="50" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1d4ed8">JSON</text>
-          <path d="M246 98 L194 98" stroke="#1b5e3c" stroke-width="2" class="anim-line" marker-end="url(#aG)"/>
-          <text x="218" y="112" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1b5e3c">Trả về</text>
+          <path d="M196 58 L244 58" stroke="#1d4ed8" stroke-width="2.2" class="anim-line" marker-end="url(#aB)"/>
+          <text id="fReq" x="220" y="50" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1d4ed8">JSON</text>
+          <path d="M246 98 L198 98" stroke="#1b5e3c" stroke-width="2" class="anim-line" marker-end="url(#aG)"/>
+          <text x="220" y="112" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1b5e3c">Trả về</text>
 
-          <!-- 2. Blueprint -->
-          <rect x="248" y="16" width="194" height="122" rx="6" fill="#ffffff" stroke="#1b5e3c" stroke-width="1.8" class="anim-pulse"/>
-          <rect x="248" y="16" width="194" height="24" rx="6" fill="#ecfdf5" stroke="#1b5e3c"/>
-          <text x="345" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e3c">2. ROUTE CỦA BẠN</text>
-          <text id="fBp" x="345" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#111827">features/lobby/routes.py</text>
-          <text id="fBp2" x="345" y="84" text-anchor="middle" font-size="9.5" fill="#374151">@lobby_bp.post("/api/users")</text>
-          <text id="fBp3" x="345" y="100" text-anchor="middle" font-size="9.5" fill="#374151">@lobby_bp.get("/api/maps")</text>
-          <text x="345" y="124" text-anchor="middle" font-size="8.8" fill="#166534">Đã nối sẵn trong app/__init__.py</text>
+          <!-- 2. apis/ -->
+          <rect x="248" y="16" width="188" height="122" rx="6" fill="#ffffff" stroke="#1b5e3c" stroke-width="1.8" class="anim-pulse"/>
+          <rect x="248" y="16" width="188" height="24" rx="6" fill="#ecfdf5" stroke="#1b5e3c"/>
+          <text x="342" y="32" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e3c">2. TẦNG REST API (apis/)</text>
+          <text id="fBp" x="342" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#111827">apis/lobby.py</text>
+          <text id="fBp2" x="342" y="84" text-anchor="middle" font-size="9.4" fill="#374151">POST /api/users</text>
+          <text id="fBp3" x="342" y="100" text-anchor="middle" font-size="9.4" fill="#374151">GET /api/maps</text>
+          <text x="342" y="124" text-anchor="middle" font-size="8.7" fill="#166534">Đăng ký ở apis/__init__.py</text>
 
-          <path d="M444 58 L494 58" stroke="#1b5e3c" stroke-width="2.2" class="anim-line" marker-end="url(#aG)"/>
-          <text x="469" y="50" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1b5e3c">Gọi hàm</text>
-          <path d="M496 98 L446 98" stroke="#1b5e3c" stroke-width="2" class="anim-line" marker-end="url(#aG)"/>
-          <text x="469" y="112" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1b5e3c">dict/list</text>
+          <path d="M438 58 L484 58" stroke="#1b5e3c" stroke-width="2.2" class="anim-line" marker-end="url(#aG)"/>
+          <text x="461" y="50" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1b5e3c">Gọi hàm</text>
+          <path d="M486 98 L440 98" stroke="#1b5e3c" stroke-width="2" class="anim-line" marker-end="url(#aG)"/>
+          <text x="461" y="112" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1b5e3c">Model/dict</text>
 
-          <!-- 3. Core -->
-          <rect x="498" y="16" width="174" height="122" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
-          <rect x="498" y="16" width="174" height="24" rx="6" fill="#1b5e3c" stroke="#15803d"/>
-          <text x="585" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3. HÀM CORE (SẴN)</text>
-          <text id="fCore" x="585" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">core/user_service.py</text>
-          <text id="fCore2" x="585" y="84" text-anchor="middle" font-size="9.5" fill="#1f2937">get_or_create_user()</text>
-          <text id="fCore3" x="585" y="100" text-anchor="middle" font-size="9.5" fill="#1f2937">query_all() (core/db.py)</text>
-          <text x="585" y="124" text-anchor="middle" font-size="8.8" fill="#166534">Đã import sẵn ở đầu file</text>
+          <!-- 3. services/ + core/ -->
+          <rect x="488" y="16" width="186" height="122" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+          <rect x="488" y="16" width="186" height="24" rx="6" fill="#1b5e3c" stroke="#15803d"/>
+          <text x="581" y="32" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">3. SERVICES + CORE</text>
+          <text id="fCore" x="581" y="64" text-anchor="middle" font-size="10.1" font-weight="700" fill="#14532d">services/user_service.py</text>
+          <text id="fCore2" x="581" y="84" text-anchor="middle" font-size="9.4" fill="#1f2937">get_or_create_user()</text>
+          <text id="fCore3" x="581" y="100" text-anchor="middle" font-size="9.4" fill="#1f2937">core.models: User, GameMap</text>
+          <text x="581" y="124" text-anchor="middle" font-size="8.7" fill="#166534">0% gọi chéo ngang nhau</text>
 
-          <path d="M674 78 L718 78" stroke="#b45309" stroke-width="2.2" class="anim-line" marker-end="url(#aA)"/>
-          <text id="fSql" x="696" y="70" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">SQL %s</text>
+          <path d="M676 78 L718 78" stroke="#b45309" stroke-width="2.2" class="anim-line" marker-end="url(#aA)"/>
+          <text id="fSql" x="697" y="70" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">SQL %s</text>
 
           <!-- 4. Storage -->
           <rect x="722" y="16" width="150" height="122" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
@@ -678,53 +542,52 @@
         <div class="member-brief no-print">
           <div>
             <div class="brief-label">Nhánh &amp; File bạn sửa</div>
-            <div id="bFiles"><code>feat/lobby</code><br/><code>features/lobby/routes.py</code>, <code>home.html</code>, <code>home.js</code>, <code>home.css</code></div>
+            <div id="bFiles"><code>feat/lobby</code> (đã gộp <code>main</code>)<br/><code>pages/lobby/*</code>, <code>apis/lobby.py</code>, <code>tests/test_lobby.py</code></div>
           </div>
           <div>
-            <div class="brief-label">Hàm Core đã import sẵn</div>
-            <div id="bImports"><code>get_or_create_user</code>, <code>query_all</code></div>
+            <div class="brief-label">Hàm / Model đã import sẵn</div>
+            <div id="bImports"><code>get_or_create_user</code>, <code>query_all</code>, <code>User</code>, <code>GameMap</code></div>
           </div>
           <div>
             <div class="brief-label">Việc chính cần làm xong</div>
-            <div id="bGoal">Thay mock ở <code>/api/users</code> &amp; <code>/api/maps</code> bằng hàm thật; form nhập tên, chọn chế độ/bản đồ + khung Top 5.</div>
+            <div id="bGoal">Đã hoàn thiện form nhập tên, chọn chế độ/bản đồ, Top 5 và 7 unit test pass.</div>
           </div>
         </div>
       </div>
 
-      <!-- Compact 4-member overview for PDF -->
       <div class="print-only" style="margin-top:8px;">
         <table class="compact">
           <thead>
             <tr>
               <th style="width:17%;">Thành viên / Nhánh</th>
-              <th style="width:29%;">File cần sửa (không sửa file người khác)</th>
-              <th style="width:24%;">Hàm Core đã import sẵn</th>
-              <th style="width:30%;">Mục tiêu cần hoàn thiện</th>
+              <th style="width:30%;">File phụ trách (4 tầng tách biệt)</th>
+              <th style="width:24%;">Hàm / Model đã import sẵn</th>
+              <th style="width:29%;">Mục tiêu cần hoàn thiện</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Hồng Hạnh</strong><br/><code>feat/lobby</code></td>
-              <td><code>features/lobby/routes.py</code>, <code>home.html</code>, <code>home.js</code>, <code>home.css</code></td>
-              <td><code>get_or_create_user</code>, <code>query_all</code></td>
-              <td>Nối thật <code>POST /api/users</code> &amp; <code>GET /api/maps</code>; form chọn chế độ + Top 5.</td>
+              <td><code>pages/lobby/*</code>, <code>apis/lobby.py</code>, <code>test_lobby.py</code></td>
+              <td><code>get_or_create_user</code>, <code>query_all</code>, <code>User</code>, <code>GameMap</code></td>
+              <td>Đã xong: <code>POST /api/users</code>, <code>GET /api/maps</code>, giao diện Lobby &amp; 7 test.</td>
             </tr>
             <tr>
               <td><strong>Thanh Hải</strong><br/><code>feat/gameplay</code></td>
-              <td><code>features/gameplay/routes.py</code>, <code>play.html</code>, <code>canvas.js</code>, <code>game_client.js</code></td>
-              <td><code>session_manager</code>, <code>query_one</code>, <code>get_or_create_user</code>, <code>save_score</code></td>
+              <td><code>pages/gameplay/*</code>, <code>apis/gameplay.py</code>, <code>test_gameplay.py</code></td>
+              <td><code>session_manager</code>, <code>GameMap</code>, <code>save_score</code>, <code>get_current_settings</code></td>
               <td>Viết 5 API <code>/api/game/*</code>, vẽ Canvas + điều khiển phím + 2 overlay Pause/Game Over.</td>
             </tr>
             <tr>
               <td><strong>Đức Hạnh</strong><br/><code>feat/leaderboard</code></td>
-              <td><code>features/leaderboard/*</code>, <code>leaderboard.html</code>, <code>leaderboard.js</code></td>
-              <td><code>query_all</code>, <code>query_one</code>, <code>execute</code>, <code>session_manager</code></td>
+              <td><code>pages/leaderboard/*</code>, <code>apis/leaderboard.py</code>, <code>services/score_service.py</code></td>
+              <td><code>query_all</code>, <code>query_one</code>, <code>execute</code>, <code>HighScore</code></td>
               <td>Viết <code>save_score()</code> (có <code>user_id</code>), lọc <code>GET /api/scores</code> + bảng Top 20.</td>
             </tr>
             <tr>
               <td><strong>Trần Hòa</strong><br/><code>feat/settings</code></td>
-              <td><code>features/settings/*</code>, <code>settings.html</code>, <code>settings.js</code>, <code>sound.js</code></td>
-              <td><code>query_one</code>, <code>execute</code>, <code>DEFAULT_SETTINGS</code>, <code>VALID_*</code></td>
+              <td><code>pages/settings/*</code>, <code>apis/settings.py</code>, <code>services/settings_service.py</code></td>
+              <td><code>query_one</code>, <code>execute</code>, <code>UserSettings</code>, <code>VALID_*</code></td>
               <td>Đọc/lưu/reset bảng <code>settings</code> theo <code>user_id</code>, đổi Sáng/Tối &amp; Web Audio.</td>
             </tr>
           </tbody>
@@ -736,37 +599,37 @@
     <section class="stage page-break-print" id="s2">
       <div class="stage-head">
         <span class="stage-badge">CHẶNG 2</span>
-        <h2>Code Backend: Viết Route &rarr; Gọi Core &rarr; Query MySQL</h2>
+        <h2>Code Backend: <code>apis/</code> &rarr; <code>services/</code> &rarr; <code>core/</code> (DB &amp; Models)</h2>
       </div>
-      <p class="lead">Mọi API đều đi theo đúng 3 bước: <strong>(1) Đọc đầu vào</strong> &rarr; <strong>(2) Gọi hàm Core / SQL</strong> &rarr; <strong>(3) Trả <code>jsonify(...)</code></strong>.</p>
+      <p class="lead">Mọi API đi theo 3 bước: <strong>(1) Đọc đầu vào</strong> trong <code>apis/*.py</code> &rarr; <strong>(2) Gọi <code>services/*</code> / <code>core/db.py</code> + <code>core/models.py</code></strong> &rarr; <strong>(3) Trả <code>jsonify(...)</code></strong>.</p>
 
-      <h3>A. Đọc đầu vào &amp; trả lỗi chuẩn trong <code>routes.py</code></h3>
+      <h3>A. Đọc đầu vào &amp; trả lỗi chuẩn trong <code>apis/&lt;tên&gt;.py</code></h3>
       <div class="code-wrap">
         <button class="copy-btn" type="button">Copy</button>
 <pre class="code">mode = request.args.get("mode", default="ALL", type=str)   # Đọc query ?mode=CLASSIC
 payload = request.get_json(silent=True) or {}              # Đọc body JSON (không crash khi rỗng)
 if not payload.get("username"):
     return jsonify({"error": "Thiếu tên người chơi."}), 400 # Trả lỗi chuẩn (400 hoặc 404)
-return jsonify({"ok": True, "data": result})                # Thành công -> HTTP 200</pre>
+return jsonify(User.from_row(result).to_dict()), 200        # Chuẩn hóa JSON bằng Entity Model</pre>
       </div>
 
-      <h3>B. Đọc/ghi MySQL: Chỉ dùng 3 hàm của <code>core/db.py</code> trên 4 bảng</h3>
+      <h3>B. 4 bảng MySQL, 4 Entity <code>core/models.py</code> &amp; 3 hàm <code>core/db.py</code></h3>
       <div class="db-strip">
         <div class="db-card">
-          <div class="db-head">1. users</div>
+          <div class="db-head">1. users (User)</div>
           <div class="db-body"><code>id</code> (PK), <code>username</code> (UNIQUE), <code>created_at</code>. Seed sẵn <code>id=1</code>.</div>
         </div>
         <div class="db-card">
-          <div class="db-head">2. highscores</div>
+          <div class="db-head">2. highscores (HighScore)</div>
           <div class="db-body"><code>id</code>, <code>user_id</code> (IDX), <code>player_name</code>, <code>score</code>, <code>snake_length</code>, <code>duration_sec</code>, <code>mode</code>, <code>difficulty</code>, <code>played_at</code>.</div>
         </div>
         <div class="db-card">
-          <div class="db-head">3. settings</div>
+          <div class="db-head">3. settings (UserSettings)</div>
           <div class="db-body"><code>id</code>, <code>user_id</code> (UNIQUE), <code>theme</code>, <code>grid_size</code>, <code>show_grid</code>, <code>sound_on</code>. Seed sẵn <code>user_id=1</code>.</div>
         </div>
         <div class="db-card">
-          <div class="db-head">4. maps</div>
-          <div class="db-body"><code>id</code> (PK), <code>name</code>, <code>grid_size</code>, <code>obstacles_json</code> (JSON tọa độ <code>[[x,y],...]</code>).</div>
+          <div class="db-head">4. maps (GameMap)</div>
+          <div class="db-body"><code>id</code> (PK), <code>name</code>, <code>grid_size</code>, <code>obstacles_json</code> (tự parse <code>[[x,y],...]</code>).</div>
         </div>
       </div>
 
@@ -774,34 +637,34 @@ return jsonify({"ok": True, "data": result})                # Thành công -> HT
         <thead>
           <tr>
             <th style="width:27%;">Hàm (<code>core/db.py</code>)</th>
-            <th style="width:18%;">Kiểu trả về</th>
-            <th style="width:55%;">Cách gọi đúng (bắt buộc truyền biến qua <code>%s</code> — 1 biến nhớ có dấu phẩy <code>(x,)</code>)</th>
+            <th style="width:17%;">Kiểu trả về</th>
+            <th style="width:56%;">Cách gọi chuẩn + kết hợp <code>core/models.py</code> (1 biến nhớ dấu phẩy <code>(x,)</code>)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>query_all(sql, params=())</code></td>
             <td><code>list[dict]</code></td>
-            <td>Lấy nhiều dòng: <code>query_all("SELECT id, name FROM maps ORDER BY id ASC")</code></td>
+            <td><code>[GameMap.from_row(r).to_dict(include_obstacles=False) for r in rows]</code></td>
           </tr>
           <tr>
             <td><code>query_one(sql, params=())</code></td>
             <td><code>dict | None</code></td>
-            <td>Lấy 1 dòng: <code>query_one("SELECT * FROM settings WHERE user_id = %s", (user_id,))</code></td>
+            <td><code>UserSettings.from_row(row).to_dict()</code> (tự đổi <code>0/1 &rarr; bool</code>, <code>datetime &rarr; str</code>)</td>
           </tr>
           <tr>
             <td><code>execute(sql, params=())</code></td>
             <td><code>int</code></td>
-            <td>Chạy <code>INSERT</code> (trả ID mới) / <code>UPDATE</code> / <code>DELETE</code> (trả số dòng đổi), tự commit &amp; rollback.</td>
+            <td>Dùng <code>item.to_insert_params()</code> / <code>cfg.to_upsert_params()</code>; tự commit &amp; rollback.</td>
           </tr>
         </tbody>
       </table>
 
       <div class="tab-bar no-print" id="sqlTabs" style="margin:6px 0;">
-        <button class="tab-btn active" data-sql="filter" type="button">Mẫu 1: Lọc BXH (query_all)</button>
+        <button class="tab-btn active" data-sql="filter" type="button">Mẫu 1: Lọc BXH + HighScore</button>
         <button class="tab-btn" data-sql="insert" type="button">Mẫu 2: Lưu điểm + Rank</button>
         <button class="tab-btn" data-sql="upsert" type="button">Mẫu 3: Lưu Settings (UPSERT)</button>
-        <button class="tab-btn" data-sql="json" type="button">Mẫu 4: Đọc obstacles_json</button>
+        <button class="tab-btn" data-sql="json" type="button">Mẫu 4: Đọc GameMap.obstacles</button>
       </div>
       <div class="code-wrap no-print">
         <button class="copy-btn" type="button">Copy</button>
@@ -809,44 +672,45 @@ return jsonify({"ok": True, "data": result})                # Thành công -> HT
       </div>
 
       <div class="print-only two-col" style="margin-top:4px;">
-        <pre class="code"># Lưu điểm + tính rank (score_service.py)
+        <pre class="code"># Lưu điểm + tính rank (services/score_service.py)
+item = HighScore.from_row(session_summary)
 new_id = execute(
   "INSERT INTO highscores (user_id, player_name, score,"
   " snake_length, duration_sec, mode, difficulty) "
   "VALUES (%s,%s,%s,%s,%s,%s,%s)",
-  (s["user_id"], s["player_name"], s["score"],
-   s["snake_length"], s["duration_sec"], s["mode"], s["difficulty"])
+  item.to_insert_params()
 )
 r = query_one(
   "SELECT COUNT(*)+1 AS rk FROM highscores WHERE mode=%s "
   "AND difficulty=%s AND (score&gt;%s OR (score=%s AND duration_sec&lt;%s))",
-  (s["mode"], s["difficulty"], s["score"], s["score"], s["duration_sec"])
+  (item.mode, item.difficulty, item.score, item.score, item.duration_sec)
 )</pre>
-        <pre class="code"># Lưu settings theo user_id (UPSERT)
+        <pre class="code"># Đọc &amp; lưu settings theo user_id (services/settings_service.py)
+row = query_one("SELECT * FROM settings WHERE user_id=%s", (user_id,))
+cfg = UserSettings.from_row(row) if row else UserSettings.default(user_id)
 execute(
   "INSERT INTO settings (user_id,theme,grid_size,show_grid,sound_on) "
   "VALUES (%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE "
   "theme=VALUES(theme), grid_size=VALUES(grid_size), "
   "show_grid=VALUES(show_grid), sound_on=VALUES(sound_on)",
-  (user_id, theme, grid_size, show_grid, sound_on)
+  cfg.to_upsert_params()
 )
-# Đọc JSON từ cột obstacles_json (maps)
-raw = row["obstacles_json"]
-obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
+# Đọc tọa độ vật cản (tự parse JSON):
+obstacles = GameMap.from_row(map_row).obstacles</pre>
       </div>
 
-      <h3>C. Gọi hàm người chơi &amp; luật rắn (<code>user_service</code>, <code>session_manager</code>, <code>GameEngine</code>)</h3>
+      <h3>C. Gọi Service &amp; Luật rắn (<code>services/</code>, <code>session_manager</code>, <code>GameEngine</code>)</h3>
       <table class="compact">
         <thead>
           <tr>
-            <th style="width:34%;">Lời gọi hàm</th>
-            <th style="width:20%;">Trả về</th>
+            <th style="width:35%;">Lời gọi hàm</th>
+            <th style="width:19%;">Trả về</th>
             <th style="width:46%;">Dùng khi nào</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>get_or_create_user(raw_name)</code></td>
+            <td><code>services.user_service.get_or_create_user(name)</code></td>
             <td><code>{"id", "username"}</code></td>
             <td>Tìm user theo tên; chưa có tự tạo mới (không cần mật khẩu).</td>
           </tr>
@@ -863,7 +727,7 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
           <tr>
             <td><code>engine.start()</code> / <code>pause()</code> / <code>resume()</code> / <code>queue_direction(dir)</code></td>
             <td><code>dict</code> / <code>bool</code></td>
-            <td>Điều khiển vòng đời <code>READY &rarr; PLAYING &harr; PAUSED</code> và xếp hàng đợi tối đa 2 phím (tự chặn rẽ ngược 180°).</td>
+            <td>Điều khiển vòng đời <code>READY &rarr; PLAYING &harr; PAUSED</code> và xếp hàng đợi tối đa 2 phím (tự chặn ngược 180°).</td>
           </tr>
           <tr>
             <td><code>engine.tick()</code> &amp; <code>engine.get_summary()</code></td>
@@ -873,7 +737,6 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
         </tbody>
       </table>
 
-      <!-- Contextual Mini Tick Demo right below GameEngine -->
       <div class="sim-box">
         <div class="sim-left">
           <canvas id="simCanvas" width="170" height="170"></canvas>
@@ -896,35 +759,35 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
     <section class="stage page-break-print" id="s3">
       <div class="stage-head">
         <span class="stage-badge">CHẶNG 3</span>
-        <h2>Code Frontend: Nối HTML + CSS Sáng/Tối + Gọi API</h2>
+        <h2>Code Frontend: Gom trọn HTML + CSS + JS ngay trong <code>pages/&lt;tên&gt;/</code></h2>
       </div>
-      <p class="lead">Không cài Node.js hay React — chỉ ghép đúng 3 mảnh dưới đây là giao diện tự có menu chung và tự đổi màu Sáng/Tối:</p>
+      <p class="lead">Đã bỏ hẳn thư mục <code>templates/</code> và <code>static/</code> rời — mọi file giao diện của màn hình nằm chung 1 chỗ trong <code>pages/&lt;tên&gt;/</code>:</p>
 
       <div class="three-col">
         <div class="fe-card">
-          <h4>1. HTML kế thừa <code>base.html</code></h4>
-          Mở đúng file trong <code>templates/</code>, điền nội dung vào 4 block:
-          <code>title</code>, <code>extra_css</code>, <code>content</code>, <code>extra_js</code>. Thanh menu và <code>api.js</code> đã nạp sẵn.
+          <h4>1. HTML kế thừa <code>pages/base.html</code></h4>
+          Mở file trong <code>pages/&lt;tên&gt;/*.html</code>, điền 4 block:
+          <code>title</code>, <code>extra_css</code>, <code>content</code>, <code>extra_js</code>. Thanh menu và <code>pages/api.js</code> đã nạp sẵn.
         </div>
         <div class="fe-card">
-          <h4>2. CSS dùng biến của <code>main.css</code></h4>
-          Dùng <code>var(--bg-page)</code>, <code>var(--bg-surface)</code>, <code>var(--border-color)</code>, <code>var(--text-primary)</code>, <code>var(--accent)</code> và class sẵn <code>.card</code>, <code>.btn</code>, <code>.btn-primary</code>.
+          <h4>2. CSS dùng biến của <code>pages/main.css</code></h4>
+          Đặt <code>*.css</code> ngay trong <code>pages/&lt;tên&gt;/</code>, nạp qua <code>url_for('static', filename='&lt;tên&gt;/ten.css')</code> (chặn truy cập <code>.py/.html</code>). Dùng <code>var(--bg-page)</code>, <code>var(--accent)</code>...
         </div>
         <div class="fe-card">
           <h4>3. JS gọi <code>PyfiveApi</code></h4>
-          Dùng 4 hàm bọc sẵn: <code>PyfiveApi.get(url)</code>, <code>.post(url, body)</code>, <code>.put(url, body)</code>, <code>.del(url)</code>. Bọc trong <code>try / catch</code> để bắt lỗi.
+          Đặt <code>*.js</code> ngay trong <code>pages/&lt;tên&gt;/</code>. Dùng 4 hàm sẵn: <code>PyfiveApi.get/post/put/del(...)</code> bọc trong <code>try / catch</code>.
         </div>
       </div>
 
       <div class="two-col" style="margin-top:8px;">
         <div>
-          <h3>Mẫu trang HTML (<code>templates/&lt;ten&gt;.html</code>)</h3>
+          <h3>Mẫu trang HTML (<code>pages/leaderboard/leaderboard.html</code>)</h3>
           <div class="code-wrap">
             <button class="copy-btn" type="button">Copy</button>
 <pre class="code">{% extends "base.html" %}
 {% block title %}Bảng xếp hạng — Snake Pyfive{% endblock %}
 {% block extra_css %}
-  &lt;link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}" /&gt;
+  &lt;link rel="stylesheet" href="{{ url_for('static', filename='leaderboard/leaderboard.css') }}" /&gt;
 {% endblock %}
 {% block content %}
   &lt;section class="card"&gt;
@@ -933,12 +796,12 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
   &lt;/section&gt;
 {% endblock %}
 {% block extra_js %}
-  &lt;script src="{{ url_for('static', filename='js/leaderboard.js') }}"&gt;&lt;/script&gt;
+  &lt;script src="{{ url_for('static', filename='leaderboard/leaderboard.js') }}"&gt;&lt;/script&gt;
 {% endblock %}</pre>
           </div>
         </div>
         <div>
-          <h3>Mẫu JS gọi API &amp; đồng bộ giữa 4 màn hình</h3>
+          <h3>Mẫu JS gọi API &amp; quy ước nối 4 màn hình</h3>
           <div class="code-wrap">
             <button class="copy-btn" type="button">Copy</button>
 <pre class="code">document.addEventListener("DOMContentLoaded", async () =&gt; {
@@ -967,7 +830,7 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
     <section class="stage" id="s4">
       <div class="stage-head">
         <span class="stage-badge">CHẶNG 4</span>
-        <h2>Kiểm thử, xử lý lỗi hay gặp &amp; Đẩy nhánh Git</h2>
+        <h2>Kiểm thử, 5 lỗi hay gặp &amp; Đẩy nhánh Git</h2>
       </div>
 
       <div class="two-col">
@@ -975,7 +838,7 @@ obs = json.loads(raw) if isinstance(raw, str) else list(raw)</pre>
           <h3>1. Kiểm tra xong code trong 3 lệnh</h3>
           <div class="code-wrap">
             <button class="copy-btn" type="button">Copy</button>
-<pre class="code"># 1. Chạy unit test (tạo test trong tests/test_&lt;ten&gt;.py)
+<pre class="code"># 1. Chạy unit test (viết test trong tests/test_&lt;ten&gt;.py)
 .\.venv\Scripts\pytest.exe -v
 
 # 2. Soát lại: chắc chắn chỉ sửa đúng file thuộc phần mình
@@ -987,7 +850,7 @@ git commit -m "feat(&lt;tinh-nang&gt;): hoan thien ..."
 git push -u origin feat/&lt;tinh-nang&gt;</pre>
           </div>
           <div class="tip" style="margin-bottom:0;">
-            <strong>Hợp đồng duy nhất giữa 2 feature:</strong> Khi <code>GAME_OVER</code>, Gameplay gọi <code>save_score(engine.get_summary())</code> của Leaderboard và nhận về <code>{"id", "rank", "is_new_record"}</code>.
+            <strong>Nguyên tắc 1 chiều:</strong> <code>pages/</code> &amp; <code>apis/</code> chỉ gọi xuống <code>services/</code> &amp; <code>core/</code>. Khi <code>GAME_OVER</code>, <code>apis/gameplay.py</code> gọi <code>services.score_service.save_score(engine.get_summary())</code>.
           </div>
         </div>
         <div>
@@ -999,9 +862,9 @@ git push -u origin feat/&lt;tinh-nang&gt;</pre>
             <tbody>
               <tr><td><code>TypeError</code> khi gọi <code>query_one</code> 1 biến</td><td>Thêm dấu phẩy cuối tuple: <code>(user_id,)</code> thay vì <code>(user_id)</code>.</td></tr>
               <tr><td><code>Access denied</code> / <code>Unknown database</code></td><td>Copy <code>.env.example</code> thành <code>.env</code> điền mật khẩu; chạy <code>mysql -u root -p &lt; sql/schema.sql</code>.</td></tr>
-              <tr><td><code>datetime is not JSON serializable</code></td><td>Đổi ngày giờ bằng <code>.strftime("%Y-%m-%d %H:%M:%S")</code> trước khi <code>jsonify</code>.</td></tr>
+              <tr><td><code>datetime is not JSON serializable</code></td><td>Dùng <code>HighScore.from_row(row).to_dict()</code> (hoặc <code>User</code>/<code>UserSettings</code>).</td></tr>
               <tr><td>PowerShell chặn <code>activate</code></td><td>Gọi thẳng <code>.\.venv\Scripts\python.exe main.py</code>, không cần <code>activate</code>.</td></tr>
-              <tr><td>Bấm mũi tên / Space bị cuộn trang</td><td>Gọi <code>e.preventDefault()</code> trong sự kiện <code>keydown</code> ở <code>game_client.js</code>.</td></tr>
+              <tr><td>Bấm mũi tên / Space bị cuộn trang</td><td>Gọi <code>e.preventDefault()</code> trong <code>keydown</code> ở <code>pages/gameplay/game_client.js</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1011,48 +874,46 @@ git push -u origin feat/&lt;tinh-nang&gt;</pre>
   </main>
 
   <script>
-    // Theme toggle
     document.getElementById("themeBtn").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
     });
 
-    // Stage 1: Member switcher
     const MEMBERS = {
       lobby: {
-        fe: "home.html + home.js", fe2: 'PyfiveApi.post("/api/users")', fe3: 'PyfiveApi.get("/api/maps")', req: "POST/GET",
-        bp: "features/lobby/routes.py", bp2: '@lobby_bp.post("/api/users")', bp3: '@lobby_bp.get("/api/maps")',
-        core: "core/user_service.py", core2: "get_or_create_user()", core3: "query_all() (core/db.py)",
+        fe: "pages/lobby/*", fe2: "home.html, home.css, home.js", fe3: 'PyfiveApi.post("/api/users")', req: "POST/GET",
+        bp: "apis/lobby.py", bp2: "POST /api/users", bp3: "GET /api/maps",
+        core: "services/user_service.py", core2: "get_or_create_user()", core3: "core.models: User, GameMap",
         sql: "SQL %s", dbT: "4. MYSQL", db1: "users", db2: "maps",
-        files: "<code>feat/lobby</code><br/><code>features/lobby/routes.py</code>, <code>home.html</code>, <code>home.js</code>, <code>home.css</code>",
-        imports: "<code>get_or_create_user</code>, <code>query_all</code>",
-        goal: "Thay mock ở <code>/api/users</code> &amp; <code>/api/maps</code> bằng hàm thật; form nhập tên, chọn chế độ/bản đồ + khung Top 5."
+        files: "<code>feat/lobby</code> (đã gộp <code>main</code>)<br/><code>pages/lobby/*</code>, <code>apis/lobby.py</code>, <code>tests/test_lobby.py</code>",
+        imports: "<code>get_or_create_user</code>, <code>query_all</code>, <code>User</code>, <code>GameMap</code>",
+        goal: "Đã hoàn thiện form nhập tên, chọn chế độ/bản đồ, Top 5 và 7 unit test pass."
       },
       gameplay: {
-        fe: "play.html + canvas.js", fe2: 'PyfiveApi.post("/api/game/tick")', fe3: 'PyfiveApi.post("/api/game/direction")', req: "80-160ms",
-        bp: "features/gameplay/routes.py", bp2: '@gameplay_bp.post("/api/game/start")', bp3: '@gameplay_bp.post("/api/game/tick")',
-        core: "core/session_manager.py", core2: "session_manager.get_session()", core3: "engine.tick() / save_score()",
+        fe: "pages/gameplay/*", fe2: "play.html, canvas.js, game_client.js", fe3: 'PyfiveApi.post("/api/game/tick")', req: "80-160ms",
+        bp: "apis/gameplay.py", bp2: "POST /api/game/start, /tick", bp3: "POST /direction, /pause",
+        core: "core/session_manager.py", core2: "engine.tick() + GameMap", core3: "services.score_service.save_score()",
         sql: "RAM/SQL", dbT: "4. RAM + DB", db1: "RAM: GameEngine", db2: "MySQL: maps, highscores",
-        files: "<code>feat/gameplay</code><br/><code>features/gameplay/routes.py</code>, <code>play.html</code>, <code>canvas.js</code>, <code>game_client.js</code>",
-        imports: "<code>session_manager</code>, <code>query_one</code>, <code>get_or_create_user</code>, <code>save_score</code>",
+        files: "<code>feat/gameplay</code><br/><code>pages/gameplay/*</code>, <code>apis/gameplay.py</code>, <code>tests/test_gameplay.py</code>",
+        imports: "<code>session_manager</code>, <code>GameMap</code>, <code>save_score</code>, <code>get_current_settings</code>",
         goal: "Viết 5 API <code>/api/game/*</code>, vẽ rắn/mồi/đá lên Canvas, bắt phím + 2 overlay Pause và Game Over."
       },
       leaderboard: {
-        fe: "leaderboard.html + .js", fe2: 'PyfiveApi.get("/api/scores?...")', fe3: "Lọc mode, difficulty, q", req: "GET/POST",
-        bp: "features/leaderboard/routes.py", bp2: '@leaderboard_bp.get("/api/scores")', bp3: "score_service.save_score()",
-        core: "core/db.py", core2: "query_all() + query_one()", core3: "execute() INSERT điểm",
+        fe: "pages/leaderboard/*", fe2: "leaderboard.html, .css, .js", fe3: 'PyfiveApi.get("/api/scores?...")', req: "GET",
+        bp: "apis/leaderboard.py", bp2: "GET /api/scores", bp3: "Lọc mode, difficulty, q",
+        core: "services/score_service.py", core2: "save_score() + query_all()", core3: "core.models: HighScore",
         sql: "SQL %s", dbT: "4. MYSQL", db1: "highscores", db2: "idx_rank, idx_user_id",
-        files: "<code>feat/leaderboard</code><br/><code>features/leaderboard/*</code>, <code>leaderboard.html</code>, <code>leaderboard.js</code>",
-        imports: "<code>query_all</code>, <code>query_one</code>, <code>execute</code>, <code>session_manager</code>",
+        files: "<code>feat/leaderboard</code><br/><code>pages/leaderboard/*</code>, <code>apis/leaderboard.py</code>, <code>services/score_service.py</code>",
+        imports: "<code>query_all</code>, <code>query_one</code>, <code>execute</code>, <code>HighScore</code>",
         goal: "Hoàn thiện <code>save_score()</code> (lưu kèm <code>user_id</code>), lọc <code>GET /api/scores</code> và bảng Top 20 tô sáng dòng mới."
       },
       settings: {
-        fe: "settings.html + .js", fe2: 'PyfiveApi.get("/api/settings?user_id=")', fe3: 'PyfiveApi.put("/api/settings", ...)', req: "GET/PUT",
-        bp: "features/settings/routes.py", bp2: '@settings_bp.put("/api/settings")', bp3: '@settings_bp.post("/api/settings/reset")',
-        core: "core/db.py + constants", core2: "query_one() / execute()", core3: "VALID_GRID_SIZES, VALID_THEMES",
+        fe: "pages/settings/*", fe2: "settings.html, .css, .js, sound.js", fe3: 'PyfiveApi.put("/api/settings")', req: "GET/PUT",
+        bp: "apis/settings.py", bp2: "GET / PUT /api/settings", bp3: "POST /api/settings/reset",
+        core: "services/settings_service.py", core2: "get_current_settings(user_id)", core3: "core.models: UserSettings",
         sql: "UPSERT", dbT: "4. MYSQL", db1: "settings", db2: "UNIQUE(user_id)",
-        files: "<code>feat/settings</code><br/><code>features/settings/*</code>, <code>settings.html</code>, <code>settings.js</code>, <code>sound.js</code>",
-        imports: "<code>query_one</code>, <code>execute</code>, <code>DEFAULT_SETTINGS</code>, <code>VALID_*</code>",
+        files: "<code>feat/settings</code><br/><code>pages/settings/*</code>, <code>apis/settings.py</code>, <code>services/settings_service.py</code>",
+        imports: "<code>query_one</code>, <code>execute</code>, <code>UserSettings</code>, <code>VALID_*</code>",
         goal: "Đọc/lưu/reset bảng <code>settings</code> theo <code>user_id</code>, áp dụng theme Sáng/Tối và tạo âm thanh Web Audio."
       }
     };
@@ -1082,9 +943,8 @@ git push -u origin feat/&lt;tinh-nang&gt;</pre>
       });
     });
 
-    // Stage 2: SQL snippets
     const SQLS = {
-      filter: `# Lọc động nhiều điều kiện cho GET /api/scores
+      filter: `# Lọc động nhiều điều kiện cho GET /api/scores (dùng HighScore model)
 conds, params = [], []
 if mode and mode != "ALL":
     conds.append("mode = %s"); params.append(mode)
@@ -1094,36 +954,35 @@ if q:
     conds.append("player_name LIKE %s"); params.append(f"%{q}%")
 where = f"WHERE {' AND '.join(conds)}" if conds else ""
 rows = query_all(
-    f"SELECT id, user_id, player_name, score, mode, difficulty, played_at "
-    f"FROM highscores {where} ORDER BY score DESC, duration_sec ASC LIMIT %s",
+    f"SELECT * FROM highscores {where} ORDER BY score DESC, duration_sec ASC LIMIT %s",
     tuple(params + [limit]),
-)`,
-      insert: `# Lưu điểm + tính thứ hạng rank trong save_score(session_summary)
+)
+records = [HighScore.from_row(r).to_dict() for r in rows]`,
+      insert: `# Lưu điểm + tính thứ hạng rank trong services/score_service.py
+item = HighScore.from_row(session_summary)
 new_id = execute(
     "INSERT INTO highscores (user_id, player_name, score, snake_length, duration_sec, mode, difficulty) "
     "VALUES (%s, %s, %s, %s, %s, %s, %s)",
-    (s["user_id"], s["player_name"], s["score"], s["snake_length"], s["duration_sec"], s["mode"], s["difficulty"]),
+    item.to_insert_params(),
 )
 row = query_one(
     "SELECT COUNT(*) + 1 AS rk FROM highscores WHERE mode = %s AND difficulty = %s "
     "AND (score > %s OR (score = %s AND duration_sec < %s))",
-    (s["mode"], s["difficulty"], s["score"], s["score"], s["duration_sec"]),
+    (item.mode, item.difficulty, item.score, item.score, item.duration_sec),
 )
 rank = int(row["rk"]) if row else 1`,
-      upsert: `# Lưu cấu hình riêng theo user_id (chưa có tự thêm, có rồi tự cập nhật)
+      upsert: `# Đọc/lưu cấu hình theo user_id trong services/settings_service.py
+cfg = UserSettings(user_id=user_id, theme=theme, grid_size=grid_size, show_grid=show_grid, sound_on=sound_on)
 execute(
     "INSERT INTO settings (user_id, theme, grid_size, show_grid, sound_on) "
     "VALUES (%s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE "
     "theme = VALUES(theme), grid_size = VALUES(grid_size), "
     "show_grid = VALUES(show_grid), sound_on = VALUES(sound_on)",
-    (user_id, theme, grid_size, show_grid, sound_on),
+    cfg.to_upsert_params(),
 )`,
-      json: `# Đọc tọa độ vật cản từ cột JSON obstacles_json (bảng maps)
+      json: `# Đọc tọa độ vật cản bằng GameMap model (tự parse obstacles_json)
 row = query_one("SELECT id, name, grid_size, obstacles_json FROM maps WHERE id = %s", (map_id,))
-obstacles = []
-if row is not None:
-    raw = row["obstacles_json"]
-    obstacles = json.loads(raw) if isinstance(raw, str) else list(raw)`
+obstacles = GameMap.from_row(row).obstacles if row else []`
     };
 
     const sqlOut = document.getElementById("sqlOut");
@@ -1136,7 +995,6 @@ if row is not None:
       });
     });
 
-    // Stage 2: Compact Live Tick Demo
     const cv = document.getElementById("simCanvas");
     const cx = cv.getContext("2d");
     const simJson = document.getElementById("simJson");
@@ -1203,7 +1061,6 @@ if row is not None:
       stepSim();
     });
 
-    // Copy buttons
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const txt = btn.parentElement.querySelector("pre").textContent;
