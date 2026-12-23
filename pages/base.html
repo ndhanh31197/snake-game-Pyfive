@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}Snake Game — Pyfive{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}" />
   {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -36,7 +36,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='api.js') }}"></script>
   <script>
     // Áp dụng nhanh theme đã lưu trong trình duyệt để tránh chớp sáng/tối,
     // sau đó đồng bộ lại với MySQL qua GET /api/settings?user_id=...
