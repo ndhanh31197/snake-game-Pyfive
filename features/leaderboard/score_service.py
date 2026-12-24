@@ -46,14 +46,26 @@ def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
     Tham số session_summary gồm:
         user_id, player_name, score, snake_length, duration_sec, mode, difficulty
 
-    TODO (Đức Hạnh):
-        1. Dùng execute() để INSERT vào bảng highscores (lưu kèm user_id).
-        2. Dùng query_one() để tính thứ hạng (rank) và kiểm tra is_new_record.
-        3. Trả về {"id": ..., "rank": ..., "is_new_record": ...}.
     """
-    return {
-        "id": None,
-        "rank": None,
-        "is_new_record": False,
-        "mock": True,
-    }
+    s = session_summary
+    old_best = query_one(
+        "SELECT COALESCE(MAX(score), 0) AS best FROM highscores "
+        "WHERE mode = %s AND difficulty = %s",
+        (s["mode"], s["difficulty"]),
+    )["best"]
+
+    new_id = execute(
+        "INSERT INTO highscores "
+        "(user_id, player_name, score, snake_length, duration_sec, mode, difficulty) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+        (s.get("user_id"), s["player_name"], s["score"], s["snake_length"],
+            s["duration_sec"], s["mode"], s["difficulty"]),
+    )
+
+    row = query_one(
+        "SELECT COUNT(*) + 1 AS rnk FROM highscores "
+        "WHERE mode = %s AND difficulty = %s AND id <> %s "
+        "AND (score > %s OR (score = %s AND duration_sec < %s))",
+        (s["mode"], s["difficulty"], new_id, s["score"], s["score"], s["duration_sec"]),
+    )
+    return {"id": new_id, "rank": row["rnk"], "is_new_record": s["score"] > old_best}
