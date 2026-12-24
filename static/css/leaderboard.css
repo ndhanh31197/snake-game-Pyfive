@@ -1,0 +1,8 @@
+.lb-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.lb-filters select, .lb-filters input { padding: 6px 10px; }
+.lb-scroll { overflow-x: auto; }
+.lb-table { width: 100%; border-collapse: collapse; }
+.lb-table th, .lb-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd; }
+.lb-table tbody tr:hover { background: rgba(0, 0, 0, 0.04); }
+.lb-highlight { background: #d8f3dc; font-weight: 600; }
+.lb-empty { text-align: center; padding: 24px 0; }

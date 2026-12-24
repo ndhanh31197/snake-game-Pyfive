@@ -2,11 +2,45 @@
 {% block title %}Bảng xếp hạng — Snake Pyfive{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
 <section class="card">
-  <h1>Màn hình 4 — Bảng xếp hạng (Leaderboard)</h1>
-  <p class="muted">
-    Khung khởi tạo sẵn (kế thừa từ <code>base.html</code>).
-    Đức Hạnh triển khai bộ lọc chế độ/độ khó/tên và bảng Top 20 từ MySQL tại đây.
-  </p>
+  <h1>Bảng xếp hạng điểm cao</h1>
+
+  <div class="lb-filters">
+    <select id="filter-mode">
+      <option value="ALL">Chế độ: Tất cả</option>
+      <option value="CLASSIC">Cổ điển</option>
+      <option value="WRAP">Xuyên tường</option>
+      <option value="OBSTACLE">Có vật cản</option>
+    </select>
+    <select id="filter-diff">
+      <option value="ALL">Độ khó: Tất cả</option>
+      <option value="EASY">Dễ</option>
+      <option value="MEDIUM">Trung bình</option>
+      <option value="HARD">Khó</option>
+    </select>
+    <input id="filter-q" type="text" placeholder="Tìm theo tên người chơi...">
+    <button id="btn-refresh" type="button">Làm mới</button>
+  </div>
+
+  <div class="lb-scroll">
+    <table class="lb-table">
+      <thead>
+        <tr>
+          <th>Hạng</th><th>Người chơi</th><th>Điểm</th>
+          <th>Chế độ</th><th>Độ khó</th><th>Thời gian chơi</th>
+        </tr>
+      </thead>
+      <tbody id="lb-body"></tbody>
+    </table>
+  </div>
+
+  <div id="lb-empty" class="lb-empty" hidden>
+    <p>Chưa có dữ liệu xếp hạng ở bộ lọc này</p>
+    <a href="/">Chơi ngay</a>
+  </div>
+
+  <p><a href="/">← Về Trang chủ</a></p>
 </section>
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
 {% endblock %}
