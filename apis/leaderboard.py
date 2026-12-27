@@ -1,21 +1,22 @@
-"""Blueprint Bảng xếp hạng & API điểm số (Đức Hạnh phụ trách)."""
+"""REST API Bảng xếp hạng & điểm số — Đức Hạnh.
 
-from flask import Blueprint, jsonify, render_template, request
+Gắn dưới tiền tố /api:
+- GET  /api/scores
+- POST /api/scores (lưu điểm theo session_id khi ván đã kết thúc)
+
+Chỉ import từ core/* và services/*.
+"""
+
+from flask import Blueprint, jsonify, request
 
 from core.constants import GameStatus
 from core.session_manager import session_manager
-from features.leaderboard import score_service
+from services import score_service
 
-leaderboard_bp = Blueprint("leaderboard", __name__)
-
-
-@leaderboard_bp.get("/leaderboard")
-def leaderboard_page():
-    """Hiển thị Màn hình 4 — Bảng xếp hạng điểm cao."""
-    return render_template("leaderboard.html")
+leaderboard_api_bp = Blueprint("leaderboard_api", __name__)
 
 
-@leaderboard_bp.get("/api/scores")
+@leaderboard_api_bp.get("/scores")
 def list_scores():
     limit = min(max(request.args.get("limit", 20, type=int), 1), 100)
     return jsonify(score_service.get_scores(
@@ -27,7 +28,7 @@ def list_scores():
     ))
 
 
-@leaderboard_bp.post("/api/scores")
+@leaderboard_api_bp.post("/scores")
 def post_score():
     body = request.get_json(silent=True) or {}
     session_id = body.get("session_id")

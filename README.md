@@ -2,20 +2,19 @@
 
 Đồ án môn Python của nhóm **Pyfive** (5 thành viên: Trần Hòa, Đình Đức, Đức Hạnh, Hồng Hạnh, Thanh Hải).
 
-- **Backend & Luật chơi:** Python 3.11+ + Flask 3.x (chia 4 Blueprint độc lập)
-- **Frontend:** HTML5 `<canvas>` + CSS3 + JavaScript thuần (**không cần cài Node.js / React**)
-- **Cơ sở dữ liệu:** MySQL 8.0+ (`PyMySQL` + `python-dotenv`, 4 bảng: `users`, `highscores`, `settings`, `maps`)
+- **Backend & Luật chơi:** Python 3.11+ + Flask 3.x (tách rõ 4 tầng: `pages/`, `apis/`, `services/`, `core/`)
+- **Frontend:** HTML5 `<canvas>` + CSS3 + JavaScript thuần gom ngay trong `pages/` (**không cần cài Node.js / React**)
+- **Cơ sở dữ liệu:** MySQL 8.0+ (`PyMySQL` + `python-dotenv`, 4 bảng: `users`, `highscores`, `settings`, `maps`, ánh xạ qua `@dataclass` trong `core/models.py`)
 
 ---
 
 ## Tài liệu quan trọng (Đọc trước khi code)
 
-- **Wiki hướng dẫn code Feature & tra cứu Core (chọn 1 trong 3 định dạng):**
-  - **Bản HTML tương tác có animation (khuyên mở trên trình duyệt):** [`docs/DEV_GUIDE.html`](docs/DEV_GUIDE.html) — nhấp đúp mở thẳng bằng Chrome/Edge, có sơ đồ luồng chạy động theo từng thành viên, mô phỏng trực tiếp 1 nhịp `engine.tick()` + JSON theo thời gian thực, copy mẫu SQL 1 chạm và nút đổi Sáng/Tối.
-  - **Bản PDF trực quan (dàn trang A4 để tải đọc/in):** [`docs/Pyfive_Dev_Guide.pdf`](docs/Pyfive_Dev_Guide.pdf)
-  - **Bản Markdown đọc nhanh ngay trên GitHub:** [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)
-- **Tài liệu Thiết kế Kỹ thuật & Phác họa UI (PDF v1.2):** [`docs/Pyfive_Snake_Technical_Design.pdf`](docs/Pyfive_Snake_Technical_Design.pdf)
-  - Sơ đồ kiến trúc, sơ đồ luồng, hình vẽ đánh số chi tiết cho cả 5 màn hình và danh sách API từng màn.
+- **Hướng dẫn code theo 4 chặng & tra cứu Core/Models (chọn 1 trong 3 định dạng):**
+  - **Bản HTML tương tác có animation (khuyên mở bằng Chrome/Edge):** [`docs/DEV_GUIDE.html`](docs/DEV_GUIDE.html)
+  - **Bản PDF trực quan (gọn 3 trang A4):** [`docs/Pyfive_Dev_Guide.pdf`](docs/Pyfive_Dev_Guide.pdf)
+  - **Bản Markdown đọc nhanh trên GitHub:** [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)
+- **Tài liệu Thiết kế Kỹ thuật & Phác họa UI (PDF v1.3):** [`docs/Pyfive_Snake_Technical_Design.pdf`](docs/Pyfive_Snake_Technical_Design.pdf)
 
 ---
 
@@ -50,17 +49,39 @@ python -m venv .venv
 
 ---
 
-## 2. Phân công phần việc, nhánh Git & phạm vi file
+## 2. Cấu trúc dự án & Phân công phần việc (4 tầng tách biệt)
 
-> Hiện tại các file trong `features/*` chỉ trả **dữ liệu giả (mock)** để khung web chạy lên ngay. Mỗi thành viên tách nhánh riêng và tự code phần tính năng của mình (xem hướng dẫn chi tiết ở [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md)).
+```text
+snake-game-Pyfive/
+├── main.py                  # Điểm khởi chạy Flask (:5000)
+├── app/__init__.py          # Đăng ký pages/, apis/ & phục vụ tài nguyên tĩnh /static/* từ pages/
+├── pages/                   # Tầng giao diện SSR (HTML + CSS + JS + routes trang nằm cạnh nhau)
+│   ├── base.html            # Khung chung
+│   ├── main.css             # CSS nền & biến màu Sáng/Tối
+│   ├── api.js               # Hàm bọc fetch() dùng chung (window.PyfiveApi)
+│   ├── lobby/               # routes.py, home.html, home.css, home.js
+│   ├── gameplay/            # routes.py, play.html (+ game.css, canvas.js, game_client.js)
+│   ├── leaderboard/         # routes.py, leaderboard.html (+ leaderboard.css, leaderboard.js)
+│   └── settings/            # routes.py, settings.html (+ settings.css, settings.js, sound.js)
+├── apis/                    # Tầng REST API thuần JSON dưới tiền tố /api
+│   ├── __init__.py          # register_apis(app) -> /api/*
+│   ├── lobby.py             # POST /api/users, GET /api/maps
+│   ├── gameplay.py          # /api/game/*
+│   ├── leaderboard.py       # GET /api/scores
+│   └── settings.py          # GET/PUT /api/settings, POST /api/settings/reset
+├── services/                # Tầng Service dùng chung (user_service, score_service, settings_service)
+├── core/                    # Engine, DB, Models (@dataclass), Constants, SessionManager
+├── sql/schema.sql           # Tạo 4 bảng: users, highscores, settings, maps
+└── tests/                   # Unit test bằng pytest
+```
 
 | Thành viên | Phần việc | Nhánh Git | Thư mục / File phụ trách |
 | --- | --- | --- | --- |
-| **Đình Đức** | Phần Lõi chung (Core) | `feat/core` | `main.py`, `app/__init__.py`, `core/*`, `sql/schema.sql`, `.env.example`, `templates/base.html`, `static/css/main.css`, `static/js/api.js`, `tests/test_core_engine.py` |
-| **Thanh Hải** | Tính năng 1: Chơi game & Canvas | `feat/gameplay` | `features/gameplay/*`, `templates/play.html`, `static/css/game.css`, `static/js/canvas.js`, `static/js/game_client.js`, `tests/test_gameplay.py` |
-| **Trần Hòa** | Tính năng 2: Cài đặt, Luật chơi & Âm thanh | `feat/settings` | `features/settings/*`, `templates/settings.html`, `static/css/settings.css`, `static/js/settings.js`, `static/js/sound.js`, `tests/test_settings.py` |
-| **Hồng Hạnh** | Tính năng 3: Trang chủ (Lobby) | `feat/lobby` | `features/lobby/routes.py`, `templates/home.html`, `static/css/home.css`, `static/js/home.js`, `tests/test_lobby.py` |
-| **Đức Hạnh** | Tính năng 4: Bảng xếp hạng | `feat/leaderboard` | `features/leaderboard/*`, `templates/leaderboard.html`, `static/css/leaderboard.css`, `static/js/leaderboard.js`, `tests/test_leaderboard.py` |
+| **Đình Đức** | Phần Lõi chung (Core) | `feat/core` | `main.py`, `app/__init__.py`, `core/*`, `services/user_service.py`, `sql/schema.sql`, `pages/base.html`, `pages/main.css`, `pages/api.js`, `tests/test_core_engine.py`, `tests/test_models.py` |
+| **Hồng Hạnh** | Trang chủ (Lobby) *(đã hoàn thiện)* | `feat/lobby` | `pages/lobby/*`, `apis/lobby.py`, `tests/test_lobby.py` |
+| **Thanh Hải** | Chơi game & Canvas | `feat/gameplay` | `pages/gameplay/*`, `apis/gameplay.py`, `tests/test_gameplay.py` |
+| **Trần Hòa** | Cài đặt, Luật chơi & Âm thanh | `feat/settings` | `pages/settings/*`, `apis/settings.py`, `services/settings_service.py`, `tests/test_settings.py` |
+| **Đức Hạnh** | Bảng xếp hạng | `feat/leaderboard` | `pages/leaderboard/*`, `apis/leaderboard.py`, `services/score_service.py`, `tests/test_leaderboard.py` |
 
 ---
 
@@ -83,7 +104,7 @@ git push -u origin feat/<ten-tinh-nang>
 ```
 
 **4 quy tắc chung:**
-1. Không đẩy code trực tiếp lên `main`.
-2. Không sửa vào `core/*`, `app/__init__.py`, `sql/schema.sql`, `templates/base.html` nếu chưa trao đổi với nhóm.
+1. Không đẩy code trực tiếp lên `main` khi đang phát triển tính năng mới.
+2. Luồng phụ thuộc 1 chiều: `pages/` & `apis/` &rarr; `services/` &rarr; `core/` (không gọi chéo giữa các file trong `apis/*` hay `pages/*`).
 3. Không đẩy file `.env` hay mật khẩu thật lên Git.
 4. Mọi câu lệnh SQL bắt buộc dùng tham số `%s` qua `core/db.py` (không cộng chuỗi trực tiếp).

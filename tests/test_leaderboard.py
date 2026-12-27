@@ -6,7 +6,8 @@ import pytest
 from flask import Flask
 
 from core.constants import GameStatus
-from features.leaderboard import routes, score_service
+from apis import leaderboard as api
+from services import score_service
 
 SUMMARY = {
     "user_id": 1, "player_name": "Hanh", "score": 50, "snake_length": 8,
@@ -17,7 +18,7 @@ SUMMARY = {
 @pytest.fixture
 def client():
     app = Flask(__name__)
-    app.register_blueprint(routes.leaderboard_bp)
+    app.register_blueprint(api.leaderboard_api_bp, url_prefix="/api")
     return app.test_client()
 
 
@@ -34,12 +35,12 @@ def fake_query(monkeypatch):
 
 
 def use_engine(monkeypatch, engine):
-    monkeypatch.setattr(routes.session_manager, "get_session", lambda _id: engine)
+    monkeypatch.setattr(api.session_manager, "get_session", lambda _id: engine)
 
 
 def make_engine(status=GameStatus.GAME_OVER.value, score=50):
     return SimpleNamespace(status=status, score_result=None,
-                           get_summary=lambda: {**SUMMARY, "score": score})
+        get_summary=lambda: {**SUMMARY, "score": score})
 
 
 def test_get_scores_applies_filters(monkeypatch):

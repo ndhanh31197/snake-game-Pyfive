@@ -1,6 +1,6 @@
 """Xử lý lưu và truy vấn bảng xếp hạng từ bảng highscores (Đức Hạnh phụ trách).
 
-Các hàm thao tác MySQL đã được import sẵn bên dưới — xem mẫu SQL trong docs/DEV_GUIDE.md.
+Đặt tại tầng services/ dùng chung để tránh các feature gọi chéo nhau.
 """
 
 from typing import Any
@@ -12,7 +12,7 @@ VALID_DIFFS = {"EASY", "MEDIUM", "HARD"}
 
 
 def get_scores(mode: str = "ALL", difficulty: str = "ALL", q: str = "",
-                user_id: int | None = None, limit: int = 20) -> dict[str, Any]:
+    user_id: int | None = None, limit: int = 20) -> dict[str, Any]:
     sql = (
         "SELECT id, user_id, player_name, score, snake_length, duration_sec, "
         "mode, difficulty, "
@@ -45,7 +45,6 @@ def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
 
     Tham số session_summary gồm:
         user_id, player_name, score, snake_length, duration_sec, mode, difficulty
-
     """
     s = session_summary
     old_best = query_one(

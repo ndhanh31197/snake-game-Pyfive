@@ -1,8 +1,9 @@
-{% extends "base.html" %}
-{% block title %}Bảng xếp hạng — Snake Pyfive{% endblock %}
-
-{% block content %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
+{% extends "base.html" %} {% block title %}Bảng xếp hạng — Snake Pyfive{%
+endblock %} {% block content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='leaderboard/leaderboard.css') }}"
+/>
 <section class="card">
   <h1>Bảng xếp hạng điểm cao</h1>
 
@@ -19,7 +20,7 @@
       <option value="MEDIUM">Trung bình</option>
       <option value="HARD">Khó</option>
     </select>
-    <input id="filter-q" type="text" placeholder="Tìm theo tên người chơi...">
+    <input id="filter-q" type="text" placeholder="Tìm theo tên người chơi..." />
     <button id="btn-refresh" type="button">Làm mới</button>
   </div>
 
@@ -27,8 +28,12 @@
     <table class="lb-table">
       <thead>
         <tr>
-          <th>Hạng</th><th>Người chơi</th><th>Điểm</th>
-          <th>Chế độ</th><th>Độ khó</th><th>Thời gian chơi</th>
+          <th>Hạng</th>
+          <th>Người chơi</th>
+          <th>Điểm</th>
+          <th>Chế độ</th>
+          <th>Độ khó</th>
+          <th>Thời gian chơi</th>
         </tr>
       </thead>
       <tbody id="lb-body"></tbody>
@@ -42,5 +47,5 @@
 
   <p><a href="/">← Về Trang chủ</a></p>
 </section>
-<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+<script src="{{ url_for('static', filename='leaderboard/leaderboard.js') }}"></script>
 {% endblock %}

@@ -1,31 +1,58 @@
-"""Khởi tạo ứng dụng Flask và đăng ký 4 Blueprint độc lập."""
+"""Khởi tạo ứng dụng Flask và đăng ký tách biệt 2 tầng: pages/ (UI + assets) & apis/ (REST JSON)."""
 
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, abort, jsonify, request, send_from_directory
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+PAGES_DIR = ROOT_DIR / "pages"
+
+# Chỉ cho phép phục vụ các định dạng tài nguyên tĩnh an toàn từ thư mục pages/
+# (tuyệt đối chặn truy cập trực tiếp file .py và .html qua /static/...)
+ALLOWED_STATIC_EXTENSIONS = frozenset(
+    {
+        ".css",
+        ".js",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".svg",
+        ".ico",
+        ".webp",
+        ".woff",
+        ".woff2",
+        ".ttf",
+        ".mp3",
+        ".wav",
+        ".ogg",
+    }
+)
 
 
 def create_app() -> Flask:
     """Tạo và cấu hình instance Flask dùng chung cho toàn dự án."""
     app = Flask(
         __name__,
-        template_folder=str(ROOT_DIR / "templates"),
-        static_folder=str(ROOT_DIR / "static"),
+        template_folder=str(PAGES_DIR),
+        static_folder=None,
     )
     app.json.ensure_ascii = False
 
-    # Đăng ký 4 Blueprint của 4 tính năng (không cần sửa file này khi làm feature)
-    from features.gameplay.routes import gameplay_bp
-    from features.leaderboard.routes import leaderboard_bp
-    from features.lobby.routes import lobby_bp
-    from features.settings.routes import settings_bp
+    @app.get("/static/<path:filename>", endpoint="static")
+    def serve_page_asset(filename: str):
+        """Phục vụ CSS/JS/hình ảnh đặt ngay trong pages/ (chặn .py, .html)."""
+        suffix = Path(filename).suffix.lower()
+        if suffix not in ALLOWED_STATIC_EXTENSIONS:
+            abort(404)
+        return send_from_directory(PAGES_DIR, filename)
 
-    app.register_blueprint(lobby_bp)
-    app.register_blueprint(gameplay_bp)
-    app.register_blueprint(leaderboard_bp)
-    app.register_blueprint(settings_bp)
+    # Đăng ký tách biệt tầng giao diện (pages/) và tầng REST API (/api/*)
+    from apis import register_apis
+    from pages import register_pages
+
+    register_pages(app)
+    register_apis(app)
 
     @app.errorhandler(404)
     def handle_not_found(error):
