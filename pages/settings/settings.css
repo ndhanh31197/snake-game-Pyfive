@@ -1,0 +1,136 @@
+.settings-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.settings-heading {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .settings-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.settings-page [hidden] {
+  display: none;
+}
+
+.settings-heading h1,
+.settings-page h2 {
+  margin: 0 0 8px;
+}
+
+.settings-heading p {
+  margin: 0 0 4px;
+}
+
+.settings-eyebrow {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-page fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.settings-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.settings-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.settings-field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.settings-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.settings-rules li {
+  margin: 6px 0;
+}
+
+.settings-rules .rule-marker {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+}
+
+.settings-rules .rule-red { background: #dc2626; }
+.settings-rules .rule-gold { background: #eab308; }
+.settings-rules .rule-obstacle {
+  background: #64748b;
+  border-radius: 2px;
+}
+
+.settings-rules kbd {
+  padding: 2px 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+#settings-status {
+  min-height: 1.5em;
+  color: var(--text-secondary);
+}
+
+#settings-status.is-error {
+  color: var(--danger);
+}
+
+.settings-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

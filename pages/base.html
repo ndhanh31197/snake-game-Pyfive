@@ -37,17 +37,24 @@
   </main>
 
   <script src="{{ url_for('static', filename='api.js') }}"></script>
+  <script src="{{ url_for('static', filename='settings/sound.js') }}"></script>
   <script>
     // Áp dụng nhanh theme đã lưu trong trình duyệt để tránh chớp sáng/tối,
     // sau đó đồng bộ lại với MySQL qua GET /api/settings?user_id=...
     (function initSharedTheme() {
       let cachedTheme = null;
       let userId = "1";
+      let hasPendingTheme = false;
       try {
         cachedTheme = localStorage.getItem("pyfive_theme");
         const storedUserId = localStorage.getItem("pyfive_user_id");
         if (storedUserId && /^\d+$/.test(storedUserId)) {
           userId = storedUserId;
+        }
+        const pending = JSON.parse(localStorage.getItem("pyfive_settings_pending_" + userId));
+        if (pending && (pending.theme === "dark" || pending.theme === "light")) {
+          cachedTheme = pending.theme;
+          hasPendingTheme = true;
         }
       } catch (_err) {
         // Bỏ qua nếu trình duyệt chặn localStorage
@@ -55,9 +62,10 @@
       if (cachedTheme === "dark" || cachedTheme === "light") {
         document.documentElement.setAttribute("data-theme", cachedTheme);
       }
-      if (window.PyfiveApi) {
+      if (window.PyfiveApi && !hasPendingTheme) {
         window.PyfiveApi.get("/api/settings?user_id=" + encodeURIComponent(userId))
           .then((data) => {
+            if (document.documentElement.hasAttribute("data-theme-preview")) return;
             if (data && (data.theme === "dark" || data.theme === "light")) {
               document.documentElement.setAttribute("data-theme", data.theme);
               try {
@@ -70,6 +78,10 @@
           .catch(() => {
             // Bỏ qua nếu chưa khởi tạo CSDL
           });
+      }
+      if (window.PyfiveSound) {
+        window.PyfiveSound.setEnabled(false);
+        void window.PyfiveSound.loadSettings(userId);
       }
     })();
   </script>

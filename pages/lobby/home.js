@@ -189,6 +189,15 @@
         async function applyUserTheme() {
             const userId = storageGet(STORAGE.userId) || DEFAULT_USER_ID;
             try {
+                const pending = JSON.parse(storageGet("pyfive_settings_pending_" + userId));
+                if (pending && (pending.theme === "light" || pending.theme === "dark")) {
+                    document.documentElement.setAttribute("data-theme", pending.theme);
+                    return;
+                }
+            } catch (_error) {
+                // Đọc giao diện từ máy chủ nếu không có cấu hình chờ.
+            }
+            try {
                 const query = new URLSearchParams({ user_id: userId });
                 const data = await api.get(`/api/settings?${query.toString()}`);
                 if (data && (data.theme === "light" || data.theme === "dark")) {
