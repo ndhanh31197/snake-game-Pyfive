@@ -1,12 +1,47 @@
 {% extends "base.html" %}
-{% block title %}Chơi game — Snake Pyfive{% endblock %}
-
+{% block title %}Chơi game | Snake Pyfive{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='gameplay/play.css') }}">
+{% endblock %}
 {% block content %}
-<section class="card">
-  <h1>Màn hình 2 &amp; 3 — Khu vực chơi game (Canvas)</h1>
-  <p class="muted">
-    Khung khởi tạo sẵn (kế thừa từ <code>base.html</code>).
-    Thanh Hải triển khai thanh thông số (HUD), khung HTML5 <code>&lt;canvas&gt;</code> và 2 hộp thoại Pause / Game Over tại đây.
-  </p>
+<section class="arena" aria-label="Ván chơi">
+  <header>
+    <div><small>PYFIVE ARCADE</small><h1 id="mode">Snake Pyfive</h1></div>
+    <span id="level"></span>
+  </header>
+  <div class="stage">
+    <canvas width="1000" height="1000" aria-label="Bàn chơi rắn săn mồi. Dùng phím mũi tên hoặc WASD."></canvas>
+    <div id="overlay" role="status">
+      <h2 id="title">Đang chuẩn bị…</h2>
+      <p id="message"></p>
+      <button id="primary" hidden>Bắt đầu →</button>
+    </div>
+  </div>
 </section>
+<aside>
+  <section class="panel">
+    <header><strong id="player"></strong><span id="status"></span></header>
+    <div class="stats">
+      <div><small>Điểm số</small><b id="score">0</b></div>
+      <div><small>Kỷ lục máy</small><b id="best">0</b></div>
+      <div><small>Chiều dài</small><b id="length">3</b></div>
+      <div><small>Thời gian</small><b id="time">00:00</b></div>
+    </div>
+  </section>
+  <section class="panel controls">
+    <h2>Điều khiển</h2>
+    <p>Dùng WASD, phím mũi tên hoặc vuốt trên bàn chơi.</p>
+    <div class="pad">
+      {% for direction, arrow, name in [('UP','↑','Lên'),('LEFT','←','Trái'),('DOWN','↓','Xuống'),('RIGHT','→','Phải')] %}
+      <button data-dir="{{ direction }}" aria-label="{{ name }}">{{ arrow }}</button>
+      {% endfor %}
+    </div>
+    <button id="pause" disabled>Tạm dừng <kbd>Space</kbd></button>
+    <button id="restart">Chơi lại <kbd>R</kbd></button>
+  </section>
+  <a href="/">← Đổi chế độ chơi</a>
+</aside>
+{% endblock %}
+{% block extra_js %}
+<script defer src="{{ url_for('static', filename='gameplay/play.js') }}"></script>
 {% endblock %}

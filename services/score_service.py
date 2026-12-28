@@ -1,29 +1,26 @@
-"""Xử lý lưu và truy vấn bảng xếp hạng từ bảng highscores (Đức Hạnh phụ trách).
-
-Đặt tại tầng services/ dùng chung để tránh các feature gọi chéo nhau.
-Các hàm MySQL và entity HighScore đã được import sẵn bên dưới.
-"""
+"""Ghi thành tích của ván đã kết thúc."""
 
 from typing import Any
 
-from core.db import execute, query_all, query_one
-from core.models import HighScore
+from core.db import execute, query_one
 
 
 def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
-    """Hợp đồng hàm chung để lưu điểm khi ván chơi kết thúc (GAME_OVER).
-
-    Tham số session_summary gồm:
-        user_id, player_name, score, snake_length, duration_sec, mode, difficulty
-
-    TODO (Đức Hạnh):
-        1. Tạo HighScore.from_row(session_summary) rồi dùng execute() INSERT vào bảng highscores.
-        2. Dùng query_one() để tính thứ hạng (rank) và kiểm tra is_new_record.
-        3. Trả về {"id": ..., "rank": ..., "is_new_record": ...}.
-    """
-    return {
-        "id": None,
-        "rank": None,
-        "is_new_record": False,
-        "mock": True,
-    }
+    s = session_summary
+    group = (s["mode"], s["difficulty"])
+    row = query_one(
+        "SELECT MAX(score) AS best FROM highscores WHERE mode=%s AND difficulty=%s AND user_id=%s",
+        (*group, s["user_id"]),
+    )
+    best = (row or {}).get("best") or 0
+    score_id = execute(
+        "INSERT INTO highscores (user_id, player_name, score, snake_length, duration_sec, mode, difficulty) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s)",
+        (s["user_id"], s["player_name"], s["score"], s["snake_length"], s["duration_sec"], *group),
+    )
+    rank = query_one(
+        "SELECT COUNT(*) + 1 AS position_no FROM highscores WHERE mode=%s AND difficulty=%s "
+        "AND (score>%s OR (score=%s AND duration_sec<%s))",
+        (*group, s["score"], s["score"], s["duration_sec"]),
+    )
+    return {"id": score_id, "rank": rank["position_no"], "is_new_record": s["score"] > best}
