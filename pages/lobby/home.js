@@ -78,12 +78,6 @@
             return nameInput.value.trim().replace(/\s+/g, " ").slice(0, MAX_NAME_LENGTH) || "Player1";
         }
 
-        function showMapError(message) {
-            mapSelect.replaceChildren(new Option("Không tải được bản đồ", ""));
-            mapSelect.disabled = true;
-            mapMessage.textContent = message;
-        }
-
         function renderMaps(maps) {
             mapSelect.replaceChildren(new Option("Chọn bản đồ", ""));
             maps.forEach((map) => {
@@ -116,10 +110,12 @@
                     if (!data || !Array.isArray(data.maps)) {
                         throw new Error("Dữ liệu bản đồ không đúng định dạng.");
                     }
-                    cachedMaps = data.maps;
+                    cachedMaps = data.maps.length ? data.maps : [{id: "practice", name: "Sân tập", grid_size: 20}];
                     renderMaps(cachedMaps);
                 } catch (error) {
-                    showMapError(error.message || "Không thể tải danh sách bản đồ. Vui lòng thử lại.");
+                    renderMaps([{id: "practice", name: "Sân tập", grid_size: 20}]);
+                    mapSelect.value = "practice";
+                    mapMessage.textContent = "Đang dùng sân tập vì không tải được bản đồ.";
                 } finally {
                     mapsRequest = null;
                 }
@@ -200,8 +196,17 @@
             }
         }
 
+        function updateSummary() {
+            const labels = Array.from(form.querySelectorAll("input:checked"),
+                input => input.labels[0].querySelector("strong").textContent);
+            document.querySelector(".section-step").textContent = labels.join(" · ");
+        }
+
+        form.addEventListener("change", updateSummary);
+
         function updateModeUI() {
             const mode = getSelectedValue("mode");
+            updateSummary();
             const isObstacleMode = mode === "OBSTACLE";
             mapGroup.hidden = !isObstacleMode;
             mapSelect.required = isObstacleMode;
@@ -245,7 +250,7 @@
 
             const playerName = getPlayerName();
             const mode = getSelectedValue("mode") || "CLASSIC";
-            const difficulty = getSelectedValue("difficulty") || "MEDIUM";
+            const difficulty = getSelectedValue("difficulty") || "EASY";
             const mapId = mode === "OBSTACLE" ? mapSelect.value : "";
 
             if (!playerName || playerName.length > MAX_NAME_LENGTH) {
@@ -265,7 +270,10 @@
             nameInput.value = playerName;
 
             try {
-                const user = await registerPlayer(playerName);
+                const user = await registerPlayer(playerName).catch(error => {
+                    if (error.status !== 500) throw error;
+                    return {id: "", username: playerName};
+                });
                 const params = new URLSearchParams({
                     user_id: String(user.id),
                     player_name: user.username,

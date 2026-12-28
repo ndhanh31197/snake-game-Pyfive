@@ -2,6 +2,7 @@
 
 import random
 import time
+from threading import Lock
 from typing import Any
 
 from core.board import Board
@@ -34,6 +35,7 @@ class GameEngine:
         high_score: int = 0,
         rng: random.Random | None = None,
     ) -> None:
+        self.update_lock = Lock()
         self.session_id: str = session_id
         self.user_id: int | None = int(user_id) if user_id is not None else None
         self.player_name: str = sanitize_player_name(player_name)
