@@ -75,10 +75,14 @@
                     <div class="form-group map-group" id="mapGroup" hidden>
                         <label for="mapSelect">Chọn bản đồ vật cản</label>
                         <div class="map-select-row">
-                            <select id="mapSelect" name="map_id" disabled>
+                            <select id="mapSelect" name="map_id" aria-describedby="mapMessage" disabled>
                                 <option value="">Chọn bản đồ</option>
                             </select>
-                            <button class="icon-button" id="retryMaps" type="button" aria-label="Tải lại danh sách bản đồ" title="Tải lại bản đồ">↻</button>
+                            <button class="icon-button" id="retryMaps" type="button" aria-label="Tải lại danh sách bản đồ" title="Tải lại bản đồ">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/>
+                                </svg>
+                            </button>
                         </div>
                         <p class="form-hint" id="mapMessage" role="status" aria-live="polite">Chỉ cần chọn bản đồ khi chơi chế độ Có vật cản.</p>
                     </div>
