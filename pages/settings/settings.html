@@ -1,12 +1,80 @@
 {% extends "base.html" %}
 {% block title %}Cài đặt &amp; Luật chơi — Snake Pyfive{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='settings/settings.css') }}" />
+{% endblock %}
 
 {% block content %}
-<section class="card">
-  <h1>Màn hình 5 — Cài đặt &amp; Luật chơi (Settings)</h1>
-  <p class="muted">
-    Khung khởi tạo sẵn (kế thừa từ <code>base.html</code>).
-    Trần Hòa triển khai cấu hình Theme Sáng/Tối, kích thước lưới, âm thanh và bảng luật tính điểm tại đây.
-  </p>
-</section>
+<div class="settings-page">
+  <header class="settings-heading">
+    <p class="settings-eyebrow">Snake Pyfive</p>
+    <h1>Cài đặt &amp; Luật chơi</h1>
+    <p class="muted">Tùy chỉnh trải nghiệm và xem hướng dẫn chơi.</p>
+  </header>
+
+  <section class="card" aria-labelledby="settings-title">
+    <h2 id="settings-title">Tùy chỉnh trò chơi</h2>
+    <form id="settings-form">
+      <fieldset id="settings-fields">
+        <legend class="settings-sr-only">Cấu hình trò chơi</legend>
+        <div class="settings-options">
+          <label class="settings-field" for="theme">
+            Giao diện
+            <select id="theme" name="theme">
+              <option value="light">Sáng</option>
+              <option value="dark">Tối</option>
+            </select>
+          </label>
+          <label class="settings-field" for="grid-size">
+            Kích thước bàn chơi
+            <select id="grid-size" name="grid_size">
+              <option value="15">15 × 15</option>
+              <option value="20" selected>20 × 20</option>
+              <option value="25">25 × 25</option>
+            </select>
+          </label>
+        </div>
+        <label class="settings-check">
+          <input type="checkbox" id="show-grid" name="show_grid" checked />
+          <span>Hiển thị đường lưới</span>
+        </label>
+        <label class="settings-check">
+          <input type="checkbox" id="sound-on" name="sound_on" checked />
+          <span>Bật hiệu ứng âm thanh</span>
+        </label>
+        <button type="button" class="btn" id="sound-preview">Nghe thử âm thanh</button>
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+          <button type="button" class="btn" id="settings-reset">Khôi phục mặc định</button>
+        </div>
+      </fieldset>
+      <p id="settings-status" role="status" aria-live="polite">Đang tải cài đặt…</p>
+      <button type="button" class="btn" id="settings-retry" hidden>Thử tải lại</button>
+    </form>
+  </section>
+
+  <section class="card settings-rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Luật chơi</h2>
+    <p>Ăn mồi để ghi điểm và tránh va chạm.</p>
+    <ul>
+      <li><span class="rule-marker rule-red" aria-hidden="true"></span><strong>Mồi đỏ</strong> — +10 điểm, rắn dài thêm một ô.</li>
+      <li><span class="rule-marker rule-gold" aria-hidden="true"></span><strong>Mồi vàng</strong> — +30 điểm, tồn tại 5 giây (tính năng mở rộng).</li>
+      <li><span class="rule-marker rule-obstacle" aria-hidden="true"></span><strong>Vật cản</strong> — va vào sẽ thua ngay.</li>
+      <li>Không thể đổi hướng ngược 180° ngay lập tức.</li>
+      <li><strong>Cổ điển:</strong> thua khi chạm tường hoặc thân rắn.</li>
+      <li><strong>Xuyên tường:</strong> đi qua mép bàn sẽ xuất hiện ở phía đối diện.</li>
+      <li>Độ khó cao hơn làm rắn di chuyển nhanh hơn.</li>
+    </ul>
+    <h3>Phím tắt</h3>
+    <ul>
+      <li><kbd>W / A / S / D</kbd> hoặc phím mũi tên — đổi hướng.</li>
+      <li><kbd>Space</kbd> — tạm dừng hoặc tiếp tục.</li>
+      <li><kbd>R</kbd> — bắt đầu nhanh ván mới.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='settings/settings.js') }}"></script>
 {% endblock %}
