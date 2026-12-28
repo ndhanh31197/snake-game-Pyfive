@@ -91,7 +91,7 @@
             mapSelect.disabled = !hasMaps;
             mapSelect.required = true;
             mapMessage.textContent = hasMaps
-                ? "Chọn một bản đồ để bắt đầu ván chơi."
+                ? ""
                 : "Chưa có bản đồ vật cản trong cơ sở dữ liệu.";
         }
 

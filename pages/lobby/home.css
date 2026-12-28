@@ -58,7 +58,7 @@ legend,.form-group>label,.text-link,strong {font-weight:600}
 #nameCount {float:right}
 #playerName,select,.icon-button {font:inherit;color:inherit;padding:clamp(6px,1.2dvh,14px) 14px}
 #playerName {display:block;width:100%;margin:4px 0}
-.form-error,[aria-invalid=true],.form-hint {color:var(--danger)}
+.form-error,[aria-invalid=true] {color:var(--danger)}
 .choice-grid {grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
 .choice-grid label {position:relative;cursor:pointer}
 .choice-grid input {position:absolute;opacity:0}
@@ -66,9 +66,14 @@ legend,.form-group>label,.text-link,strong {font-weight:600}
 .choice-grid input:checked+span,.choice-grid label:hover>span {background:var(--accent-soft);border-color:var(--accent)}
 .choice-grid input:focus-visible+span,#playerName:focus {outline:2px solid var(--accent);outline-offset:2px}
 .choice-icon {color:var(--accent)}
-.map-group {display:flex;align-items:center;gap:8px}
+.map-group {display:grid;gap:6px}
+.map-group .form-hint:empty {display:none}
 .map-select-row,select {min-width:0;flex:1}
-select,.icon-button {padding:5px}
+.map-select-row select,.map-select-row button {height:42px;cursor:pointer}
+.map-select-row select {padding:0 12px;text-overflow:ellipsis}
+.map-select-row button {flex:0 0 42px;padding:0;display:grid;place-items:center;color:var(--accent)}
+.map-select-row button:hover {background:var(--accent-soft);border-color:var(--accent)}
+.map-select-row :disabled {cursor:default;opacity:.65}
 .actions {flex-direction:row-reverse}
 .start-button {border:none;border-radius:40px;color:white;background:#003e1c;font:600 14px Inter,sans-serif;padding:12px 22px;white-space:nowrap;cursor:pointer}
 .start-button:hover {background:#1e5631}
@@ -106,8 +111,6 @@ kbd {padding:4px 7px;border-radius:7px;color:var(--text-primary)}
   .lobby-heading,.shortcuts-card,.lobby-tip {padding-block:7px}
   .choice-grid label>span {padding:7px 9px;gap:2px}
   #playerName,.start-button {padding-block:8px}
-  .map-group>label {display:none}
-  .form-hint {max-width:45%}
 }
 @media (max-height:715px) {
   :root {--gap:6px;--pad:10px}
@@ -137,8 +140,6 @@ kbd {padding:4px 7px;border-radius:7px;color:var(--text-primary)}
   .choice-grid label>span {font-size:13px;padding:8px 2px}
   .difficulty-grid small {font-size:10px}
   .section-heading {flex-wrap:wrap}
-  .map-group {display:block}
-  .form-hint {max-width:none}
   .nav-link {padding-inline:5px}
 }
 @media (max-height:600px) {
@@ -151,8 +152,6 @@ kbd {padding:4px 7px;border-radius:7px;color:var(--text-primary)}
 @media (max-height:460px) {
   .section-heading,.brand,.difficulty-grid small,.legend-note {display:none}
   .form-group {font-size:12px}
-  .map-group {display:flex}
-  .form-hint {max-width:45%;font-size:10px}
   .choice-grid label>span {padding-block:3px}
 }
 @media (min-height:801px) and (max-height:900px) {

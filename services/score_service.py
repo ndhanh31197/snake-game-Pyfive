@@ -8,32 +8,45 @@ VALID_MODES = {"CLASSIC", "WRAP", "OBSTACLE"}
 VALID_DIFFS = {"EASY", "MEDIUM", "HARD"}
 
 
+# Các ván cũ thiếu user_id được nhóm theo tên.
+_ORDER = "score DESC, duration_sec ASC, played_at DESC, id DESC"
+_RANKED = f"""
+    WITH attempts AS (
+        SELECT highscores.*, ROW_NUMBER() OVER (
+            PARTITION BY user_id, CASE WHEN user_id IS NULL THEN player_name END
+            ORDER BY {_ORDER}
+        ) AS attempt_no
+        FROM highscores WHERE {{filters}}
+    ), leaders AS (
+        SELECT attempts.*, ROW_NUMBER() OVER (ORDER BY {_ORDER}) AS position_no
+        FROM attempts WHERE attempt_no = 1
+    )
+"""
+
+
 def get_scores(mode: str = "ALL", difficulty: str = "ALL", q: str = "",
                 user_id: int | None = None, limit: int = 20) -> dict[str, Any]:
-    sql = (
-        "SELECT id, user_id, player_name, score, snake_length, duration_sec, "
-        "mode, difficulty, "
-        "DATE_FORMAT(played_at, '%%d/%%m/%%Y %%H:%%i') AS played_at "
-        "FROM highscores WHERE 1=1"
-    )
+    filters = "1=1"
     params: list[Any] = []
     if mode in VALID_MODES:
-        sql += " AND mode = %s"
+        filters += " AND mode = %s"
         params.append(mode)
     if difficulty in VALID_DIFFS:
-        sql += " AND difficulty = %s"
+        filters += " AND difficulty = %s"
         params.append(difficulty)
     if q.strip():
-        sql += " AND player_name LIKE %s"
+        filters += " AND player_name LIKE %s"
         params.append(f"%{q.strip()}%")
     if user_id is not None:
-        sql += " AND user_id = %s"
+        filters += " AND user_id = %s"
         params.append(user_id)
-    sql += " ORDER BY score DESC, duration_sec ASC, highscores.played_at DESC LIMIT %s"
-    params.append(limit)
-
-    records = query_all(sql, tuple(params))
-    best = query_one("SELECT COALESCE(MAX(score), 0) AS best FROM highscores")["best"]
+    sql = _RANKED.format(filters=filters) + """
+        SELECT id, user_id, player_name, score, snake_length, duration_sec,
+               mode, difficulty, DATE_FORMAT(played_at, '%%d/%%m/%%Y %%H:%%i') AS played_at
+        FROM leaders ORDER BY position_no LIMIT %s
+    """
+    records = query_all(sql, (*params, limit))
+    best = records[0]["score"] if records else 0
     return {"records": records, "total": len(records), "best_score": best}
 
 
@@ -51,8 +64,8 @@ def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
         (s["user_id"], s["player_name"], s["score"], s["snake_length"], s["duration_sec"], *group),
     )
     rank = query_one(
-        "SELECT COUNT(*) + 1 AS position_no FROM highscores WHERE mode=%s AND difficulty=%s "
-        "AND (score>%s OR (score=%s AND duration_sec<%s))",
-        (*group, s["score"], s["score"], s["duration_sec"]),
+        _RANKED.format(filters="mode=%s AND difficulty=%s")
+        + "SELECT position_no FROM leaders WHERE user_id=%s",
+        (*group, s["user_id"]),
     )
     return {"id": score_id, "rank": rank["position_no"], "is_new_record": s["score"] > best}
