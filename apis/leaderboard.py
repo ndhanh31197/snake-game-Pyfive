@@ -2,24 +2,45 @@
 
 Gắn dưới tiền tố /api:
 - GET  /api/scores
-- POST /api/scores (tùy chọn nếu cần lưu qua API theo session_id)
+- POST /api/scores (lưu điểm theo session_id khi ván đã kết thúc)
 
-Hiện tại chỉ trả dữ liệu giả (mock). Chỉ import từ core/* và services/*.
+Chỉ import từ core/* và services/*.
 """
 
 from flask import Blueprint, jsonify, request
 
 from core.constants import GameStatus
-from core.db import query_all, query_one
-from core.models import HighScore
 from core.session_manager import session_manager
-from services.score_service import save_score
+from services import score_service
 
 leaderboard_api_bp = Blueprint("leaderboard_api", __name__)
 
 
-# TODO (Đức Hạnh): Hoàn thiện GET /scores (lọc mode, difficulty, q, user_id, limit)
-# và các hàm truy vấn/lưu trong services/score_service.py.
 @leaderboard_api_bp.get("/scores")
 def list_scores():
-    return jsonify({"records": [], "total": 0, "best_score": 0, "mock": True})
+    limit = min(max(request.args.get("limit", 20, type=int), 1), 100)
+    return jsonify(score_service.get_scores(
+        mode=request.args.get("mode", "ALL"),
+        difficulty=request.args.get("difficulty", "ALL"),
+        q=request.args.get("q", ""),
+        user_id=request.args.get("user_id", type=int),
+        limit=limit,
+    ))
+
+
+@leaderboard_api_bp.post("/scores")
+def post_score():
+    body = request.get_json(silent=True) or {}
+    session_id = body.get("session_id")
+    engine = session_manager.get_session(session_id) if session_id else None
+    if engine is None:
+        return jsonify({"error": "Không tìm thấy phiên chơi"}), 404
+    if engine.status != GameStatus.GAME_OVER.value:
+        return jsonify({"error": "Ván chơi chưa kết thúc"}), 400
+
+    if engine.score_result is None:
+        summary = engine.get_summary()
+        if summary["score"] <= 0:
+            return jsonify({"error": "Ván 0 điểm không được lưu"}), 400
+        engine.score_result = score_service.save_score(summary)
+    return jsonify(engine.score_result)
