@@ -90,3 +90,35 @@ def test_post_score_saves_only_once(client, monkeypatch):
     for _ in range(2):
         assert client.post("/api/scores", json={"session_id": "a"}).get_json() == {"id": 1}
     assert len(calls) == 1
+
+
+def test_personal_bests_after_filters(monkeypatch):
+    import sqlite3
+
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    db.create_function("DATE_FORMAT", 2, lambda value, fmt: value)
+    db.execute("""CREATE TABLE highscores (
+        id INTEGER PRIMARY KEY, user_id, player_name, score, duration_sec,
+        mode DEFAULT 'CLASSIC', difficulty, snake_length, played_at
+    )""")
+    db.executemany(
+        "INSERT INTO highscores(user_id, player_name, score, duration_sec, difficulty) "
+        "VALUES (?, ?, ?, ?, ?)",
+        [(1, "An", 100, 30, "HARD"), (1, "An", 100, 15, "HARD"),
+         (1, "An", 50, 10, "EASY"), (2, "Binh", 90, 20, "EASY"),
+         (3, "Chi", 80, 10, "HARD")],
+    )
+
+    def rows(sql, params=()):
+        return [dict(row) for row in db.execute(sql.replace("%s", "?"), params)]
+
+    monkeypatch.setattr(score_service, "query_all", rows)
+    monkeypatch.setattr(score_service, "query_one", lambda *args: rows(*args)[0])
+    assert [r["id"] for r in score_service.get_scores(limit=2)["records"]] == [2, 4]
+    easy = score_service.get_scores(difficulty="EASY")
+    assert [r["id"] for r in easy["records"]] == [4, 3]
+    assert easy["best_score"] == 90
+    monkeypatch.setattr(score_service, "execute", lambda *args: 6)
+    assert score_service.save_score(dict(SUMMARY, user_id=2, score=40))["rank"] == 1
+    db.close()
