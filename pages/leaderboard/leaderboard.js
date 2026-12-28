@@ -6,7 +6,9 @@ const MODE_VN = {
 const DIFF_VN = { EASY: "Dễ", MEDIUM: "Trung bình", HARD: "Khó" };
 const highlightId = new URLSearchParams(location.search).get("highlight");
 
+let latestRequest = 0;
 async function loadScores() {
+  const requestId = ++latestRequest;
   const params = new URLSearchParams({
     mode: document.getElementById("filter-mode").value,
     difficulty: document.getElementById("filter-diff").value,
@@ -14,16 +16,15 @@ async function loadScores() {
     limit: 20,
   });
   try {
-    const res = await fetch("/api/scores?" + params);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    render(data.records);
-  } catch (e) {
-    showError();
+    const data = await PyfiveApi.get("/api/scores?" + params);
+    if (requestId === latestRequest) render(data.records);
+  } catch {
+    if (requestId === latestRequest) showError();
   }
 }
 
 function showError() {
+  document.getElementById("lb-empty").hidden = true;
   const body = document.getElementById("lb-body");
   body.innerHTML = "";
   const tr = document.createElement("tr");
