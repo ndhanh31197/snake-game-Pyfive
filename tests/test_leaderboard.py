@@ -58,7 +58,7 @@ def test_get_scores_ignores_invalid_filters(monkeypatch):
 
 @pytest.mark.parametrize("old_best, is_record", [(40, True), (50, False)])
 def test_save_score(monkeypatch, old_best, is_record):
-    rows = iter([{"best": old_best}, {"rnk": 2}])
+    rows = iter([{"best": old_best}, {"position_no": 2}])
     monkeypatch.setattr(score_service, "query_one", lambda *a: next(rows))
     monkeypatch.setattr(score_service, "execute", lambda *a: 7)
     assert score_service.save_score(SUMMARY) == {

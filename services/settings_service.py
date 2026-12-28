@@ -1,25 +1,36 @@
-"""Xử lý đọc/cập nhật bảng settings trong MySQL theo user_id (Trần Hòa phụ trách).
-
-Đặt tại tầng services/ dùng chung để tránh các feature gọi chéo nhau.
-Các hằng số, hàm MySQL và entity UserSettings đã được import sẵn bên dưới.
-"""
+"""Đọc và lưu cấu hình trò chơi theo người dùng."""
 
 from typing import Any
 
-from core.constants import (
-    DEFAULT_SETTINGS,
-    DEFAULT_USER_ID,
-    VALID_GRID_SIZES,
-    VALID_THEMES,
-)
+from core.constants import DEFAULT_USER_ID
 from core.db import execute, query_one
 from core.models import UserSettings
 
 
 def get_current_settings(user_id: int = DEFAULT_USER_ID) -> dict[str, Any]:
-    """TODO (Trần Hòa): Dùng query_one() truy vấn bảng settings theo user_id.
+    row = query_one("SELECT * FROM settings WHERE user_id = %s", (user_id,))
+    settings = UserSettings.from_row(row) if row else UserSettings.default(user_id)
+    return settings.to_dict()
 
-    Nếu có dòng trong DB -> trả UserSettings.from_row(row).to_dict().
-    Nếu chưa có -> trả UserSettings.default(user_id).to_dict().
-    """
-    return UserSettings.default(user_id=user_id).to_dict()
+
+def save_settings(user_id: int, changes: dict[str, Any]) -> dict[str, Any]:
+    """Lưu cấu hình đã được API kiểm tra, giữ các trường không được gửi."""
+    current = get_current_settings(user_id)
+    current.update(changes)
+    current["user_id"] = user_id
+    return _write_settings(UserSettings.from_row(current))
+
+
+def _write_settings(settings: UserSettings) -> dict[str, Any]:
+    execute(
+        "INSERT INTO settings (user_id, theme, grid_size, show_grid, sound_on) "
+        "VALUES (%s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE "
+        "theme=VALUES(theme), grid_size=VALUES(grid_size), "
+        "show_grid=VALUES(show_grid), sound_on=VALUES(sound_on)",
+        settings.to_upsert_params(),
+    )
+    return settings.to_dict()
+
+
+def reset_settings(user_id: int) -> dict[str, Any]:
+    return _write_settings(UserSettings.default(user_id))

@@ -1,7 +1,4 @@
-"""Xử lý lưu và truy vấn bảng xếp hạng từ bảng highscores (Đức Hạnh phụ trách).
-
-Đặt tại tầng services/ dùng chung để tránh các feature gọi chéo nhau.
-"""
+"""Lưu thành tích và truy vấn bảng xếp hạng từ bảng highscores."""
 
 from typing import Any
 
@@ -12,7 +9,7 @@ VALID_DIFFS = {"EASY", "MEDIUM", "HARD"}
 
 
 def get_scores(mode: str = "ALL", difficulty: str = "ALL", q: str = "",
-    user_id: int | None = None, limit: int = 20) -> dict[str, Any]:
+                user_id: int | None = None, limit: int = 20) -> dict[str, Any]:
     sql = (
         "SELECT id, user_id, player_name, score, snake_length, duration_sec, "
         "mode, difficulty, "
@@ -41,30 +38,21 @@ def get_scores(mode: str = "ALL", difficulty: str = "ALL", q: str = "",
 
 
 def save_score(session_summary: dict[str, Any]) -> dict[str, Any]:
-    """Hợp đồng hàm chung để lưu điểm khi ván chơi kết thúc (GAME_OVER).
-
-    Tham số session_summary gồm:
-        user_id, player_name, score, snake_length, duration_sec, mode, difficulty
-    """
     s = session_summary
-    old_best = query_one(
-        "SELECT COALESCE(MAX(score), 0) AS best FROM highscores "
-        "WHERE mode = %s AND difficulty = %s",
-        (s["mode"], s["difficulty"]),
-    )["best"]
-
-    new_id = execute(
-        "INSERT INTO highscores "
-        "(user_id, player_name, score, snake_length, duration_sec, mode, difficulty) "
-        "VALUES (%s, %s, %s, %s, %s, %s, %s)",
-        (s.get("user_id"), s["player_name"], s["score"], s["snake_length"],
-            s["duration_sec"], s["mode"], s["difficulty"]),
-    )
-
+    group = (s["mode"], s["difficulty"])
     row = query_one(
-        "SELECT COUNT(*) + 1 AS rnk FROM highscores "
-        "WHERE mode = %s AND difficulty = %s AND id <> %s "
-        "AND (score > %s OR (score = %s AND duration_sec < %s))",
-        (s["mode"], s["difficulty"], new_id, s["score"], s["score"], s["duration_sec"]),
+        "SELECT MAX(score) AS best FROM highscores WHERE mode=%s AND difficulty=%s AND user_id=%s",
+        (*group, s["user_id"]),
     )
-    return {"id": new_id, "rank": row["rnk"], "is_new_record": s["score"] > old_best}
+    best = (row or {}).get("best") or 0
+    score_id = execute(
+        "INSERT INTO highscores (user_id, player_name, score, snake_length, duration_sec, mode, difficulty) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s)",
+        (s["user_id"], s["player_name"], s["score"], s["snake_length"], s["duration_sec"], *group),
+    )
+    rank = query_one(
+        "SELECT COUNT(*) + 1 AS position_no FROM highscores WHERE mode=%s AND difficulty=%s "
+        "AND (score>%s OR (score=%s AND duration_sec<%s))",
+        (*group, s["score"], s["score"], s["duration_sec"]),
+    )
+    return {"id": score_id, "rank": rank["position_no"], "is_new_record": s["score"] > best}
