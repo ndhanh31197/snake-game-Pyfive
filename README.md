@@ -61,7 +61,7 @@ snake-game-Pyfive/
 │   ├── main.css             # CSS nền & biến màu Sáng/Tối
 │   ├── api.js               # Hàm bọc fetch() dùng chung (window.PyfiveApi)
 │   ├── lobby/               # routes.py, home.html, home.css, home.js
-│   ├── gameplay/            # routes.py, play.html (routes.py, play.html, play.css, play.js)
+│   ├── gameplay/            # routes.py, play.html, play.css, play.js
 │   ├── leaderboard/         # routes.py, leaderboard.html (+ leaderboard.css, leaderboard.js)
 │   └── settings/            # routes.py, settings.html (+ settings.css, settings.js, sound.js)
 ├── apis/                    # Tầng REST API thuần JSON dưới tiền tố /api
