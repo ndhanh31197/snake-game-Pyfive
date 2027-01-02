@@ -31,10 +31,11 @@ git clone https://github.com/ndhanh31197/snake-game-Pyfive.git
 cd snake-game-Pyfive
 
 # 2. Tạo CSDL snake_pyfive & dữ liệu mẫu (chỉ chạy 1 lần)
-mysql -u root -p < sql/schema.sql
+cmd /c "mysql -u root -p --default-character-set=utf8mb4 < sql\schema.sql"
 
 # 3. Tạo file cấu hình cục bộ .env và điền DB_USER, DB_PASSWORD của máy bạn
 copy .env.example .env
+notepad .env
 
 # 4. Tạo môi trường ảo Python và cài thư viện
 python -m venv .venv
@@ -60,7 +61,7 @@ snake-game-Pyfive/
 │   ├── main.css             # CSS nền & biến màu Sáng/Tối
 │   ├── api.js               # Hàm bọc fetch() dùng chung (window.PyfiveApi)
 │   ├── lobby/               # routes.py, home.html, home.css, home.js
-│   ├── gameplay/            # routes.py, play.html (+ game.css, canvas.js, game_client.js)
+│   ├── gameplay/            # routes.py, play.html (routes.py, play.html, play.css, play.js)
 │   ├── leaderboard/         # routes.py, leaderboard.html (+ leaderboard.css, leaderboard.js)
 │   └── settings/            # routes.py, settings.html (+ settings.css, settings.js, sound.js)
 ├── apis/                    # Tầng REST API thuần JSON dưới tiền tố /api
